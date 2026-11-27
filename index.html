@@ -11,41 +11,30 @@
   *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
   body{background:#491627 url('bg.png') center top/cover fixed no-repeat;color:#ecdbbd;font-family:'The Seasons','Cormorant Garamond',Georgia,serif;line-height:1.6;overflow-x:hidden}
 
-  /* Keyframe Animations */
-  @keyframes floatCrest {
-    0%, 100% { transform: scale(1.65) translateY(0px); }
-    50% { transform: scale(1.65) translateY(-7px); }
-  }
-  @keyframes pulseStar {
-    0%, 100% { opacity: 0.65; transform: scale(1) rotate(0deg); }
-    50% { opacity: 1; transform: scale(1.2) rotate(18deg); }
-  }
-  @keyframes heroFadeIn {
-    from { opacity: 0; transform: translateY(22px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
   /* Translucent Minimal Header (Logo + PMUN VI + Register only) */
   header{
     position:sticky;
     top:0;
     z-index:100;
-    background:rgba(56,14,28,.58);
+    background:rgba(56,14,28,.55);
     backdrop-filter:blur(12px);
     -webkit-backdrop-filter:blur(12px);
     border-bottom:1px solid rgba(236,219,189,.18);
-    padding:.65rem 5%;
+    padding:.6rem 5%;
     display:flex;
     justify-content:space-between;
     align-items:center;
     gap:1rem;
-    transition:background .3s ease;
+    transition:background .25s ease, border-color .25s ease;
   }
-  header:hover{background:rgba(56,14,28,.78)}
-  .brand{display:flex;align-items:center;gap:.75rem;font-size:1.85rem;font-weight:400;letter-spacing:.06em;text-decoration:none;color:#ecdbbd;transition:transform .25s ease}
-  .brand:hover{transform:translateX(3px)}
-  .brand-logo-wrap{height:52px;aspect-ratio:4/3;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-  .brand-logo-wrap img{width:100%;height:100%;object-fit:contain;transform:scale(1.85);filter:url(#beige-ultra)}
+  header:hover{background:rgba(56,14,28,.75);border-bottom-color:rgba(236,219,189,.32)}
+
+  .brand{display:flex;align-items:center;gap:.75rem;font-size:1.85rem;font-weight:400;letter-spacing:.06em;text-decoration:none;color:#ecdbbd;transition:opacity .2s ease}
+  .brand:hover{opacity:.85}
+  .brand:active{transform:scale(.98)}
+  .brand-logo-wrap{height:56px;width:72px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .brand-logo-wrap img{width:100%;height:100%;object-fit:contain;transform:scale(1.65);filter:url(#beige-clean)}
+
   .nav-btn{
     color:#ecdbbd;
     text-decoration:none;
@@ -56,16 +45,17 @@
     text-transform:uppercase;
     letter-spacing:.08em;
     background:rgba(45,10,22,.45);
-    transition:all .3s cubic-bezier(.22,1,.36,1);
+    transition:background .25s ease, color .25s ease, box-shadow .25s ease, transform .12s ease;
     white-space:nowrap;
-    position:relative;
-    overflow:hidden;
   }
   .nav-btn:hover,.reg-btn:hover{
     background:#ecdbbd;
     color:#491627;
-    box-shadow:0 0 22px rgba(236,219,189,.35);
-    transform:translateY(-2px);
+    box-shadow:0 0 18px rgba(236,219,189,.28);
+  }
+  .nav-btn:active,.reg-btn:active{
+    transform:scale(.96);
+    box-shadow:0 0 8px rgba(236,219,189,.2);
   }
 
   /* Sections & Dividers */
@@ -73,9 +63,9 @@
   .section-title{text-align:center;font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:700;margin-bottom:.6rem}
   .divider{display:flex;align-items:center;justify-content:center;gap:.8rem;max-width:580px;margin:0 auto 2.5rem}
   .divider::before,.divider::after{content:"";flex:1;height:1px;background:#ecdbbd;opacity:.7}
-  .divider span{font-size:1rem;line-height:1;display:inline-block;animation:pulseStar 3.5s ease-in-out infinite}
+  .divider span{font-size:1rem;line-height:1}
 
-  /* Hero */
+  /* Hero - Crisp, Still, Undistorted Logo */
   .hero-section{padding-top:2rem;padding-bottom:3rem}
   .hero-frame{
     border:1px solid rgba(236,219,189,.7);
@@ -83,17 +73,18 @@
     text-align:center;
     position:relative;
     overflow:hidden;
-    background:radial-gradient(circle at 50% 35%, rgba(236,219,189,.06), transparent 68%);
-    animation:heroFadeIn .9s cubic-bezier(.22,1,.36,1) both;
+    background:radial-gradient(circle at 50% 35%, rgba(236,219,189,.05), transparent 68%);
+    transition:border-color .3s ease;
   }
-  .hero-logo-wrap{width:min(300px,72vw);aspect-ratio:4/3;margin:0 auto .4rem;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .hero-frame:hover{border-color:#ecdbbd}
+  .hero-logo-wrap{width:min(320px,78vw);height:210px;margin:0 auto .35rem;overflow:hidden;display:flex;align-items:center;justify-content:center}
   .hero-logo-wrap img{
     width:100%;
     height:100%;
     object-fit:contain;
-    transform:scale(1.65);
-    filter:url(#beige-ultra);
-    animation:floatCrest 5s ease-in-out infinite;
+    transform:scale(1.55);
+    filter:url(#beige-clean);
+    image-rendering:-webkit-optimize-contrast;
   }
   .hero-frame h1{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:400;margin-bottom:.25rem;line-height:1.15}
   .motto{font-size:clamp(1.2rem,2.3vw,1.85rem);margin-bottom:1.1rem;letter-spacing:.04em}
@@ -101,57 +92,63 @@
   .dates{font-size:clamp(1.05rem,2.2vw,1.65rem);letter-spacing:.22em;margin-bottom:.85rem}
   .venue{font-size:clamp(.82rem,1.4vw,1.05rem);letter-spacing:.42em;text-transform:uppercase}
 
-  /* Scroll Reveal Utility */
-  .reveal{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1)}
-  .reveal.visible{opacity:1;transform:translateY(0)}
-
-  /* Registrations */
+  /* Registrations - Hover Glow & Click Press Only */
   .reg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2rem;margin-bottom:1.4rem}
   .reg-card{
     background:rgba(255,255,255,.07);
     backdrop-filter:blur(4px);
-    border:1px solid rgba(236,219,189,.65);
+    border:1px solid rgba(236,219,189,.6);
     padding:2.2rem 1.5rem 1.8rem;
     text-align:center;
     display:flex;
     flex-direction:column;
     justify-content:space-between;
     min-height:420px;
-    transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease, background .35s ease;
+    transition:border-color .25s ease, background .25s ease, box-shadow .25s ease;
   }
   .reg-card:hover{
-    transform:translateY(-8px);
     border-color:#ecdbbd;
     background:rgba(255,255,255,.11);
-    box-shadow:0 16px 36px rgba(0,0,0,.38), 0 0 18px rgba(236,219,189,.14);
+    box-shadow:0 8px 28px rgba(0,0,0,.35), inset 0 0 18px rgba(236,219,189,.06);
   }
   .reg-card h3{font-size:clamp(1.75rem,2.5vw,2.05rem);font-weight:400;line-height:1.12;margin-bottom:.35rem}
   .reg-sub{font-size:1.18rem;opacity:.92}
   .reg-price{font-size:clamp(1.95rem,2.8vw,2.25rem);font-weight:400;line-height:1.25;margin:1rem 0}
   .reg-price span{display:block;font-size:clamp(1.45rem,2.1vw,1.65rem);line-height:1.25}
   .reg-price span+span{margin-top:.45rem}
-  .reg-btn{display:block;width:100%;background:#491627;border:1px solid #ecdbbd;color:#ecdbbd;text-decoration:none;font-size:1.45rem;font-weight:700;line-height:1.18;padding:.9rem;transition:all .3s cubic-bezier(.22,1,.36,1)}
+  .reg-btn{
+    display:block;
+    width:100%;
+    background:#491627;
+    border:1px solid #ecdbbd;
+    color:#ecdbbd;
+    text-decoration:none;
+    font-size:1.45rem;
+    font-weight:700;
+    line-height:1.18;
+    padding:.9rem;
+    transition:background .25s ease, color .25s ease, box-shadow .25s ease, transform .12s ease;
+  }
   .reg-footnote{text-align:center;font-family:'DM Sans',Arial,sans-serif;font-size:.78rem;letter-spacing:.06em;opacity:.95;margin-top:1.2rem;line-height:1.6}
 
-  /* About */
+  /* About - Subtle Image Zoom on Hover */
   .about-text{max-width:1040px;margin:0 auto 2.4rem;text-align:center;font-size:clamp(1.08rem,1.8vw,1.38rem);line-height:1.6}
   .gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
-  .gallery-slot{border:2px solid #ecdbbd;border-radius:14px;overflow:hidden;height:310px;transition:box-shadow .35s ease, transform .35s ease}
-  .gallery-slot:hover{box-shadow:0 14px 32px rgba(0,0,0,.45), 0 0 15px rgba(236,219,189,.2)}
+  .gallery-slot{border:2px solid rgba(236,219,189,.8);border-radius:14px;overflow:hidden;height:310px;transition:border-color .25s ease, box-shadow .25s ease}
+  .gallery-slot:hover{border-color:#ecdbbd;box-shadow:0 8px 24px rgba(0,0,0,.4)}
   .gallery-slot.wide{grid-column:1/-1;height:360px}
-  .gallery-slot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.22,1,.36,1)}
-  .gallery-slot:hover img{transform:scale(1.04)}
+  .gallery-slot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
+  .gallery-slot:hover img{transform:scale(1.03)}
 
-  /* Committees */
+  /* Committees - Subtle Glow on Hover */
   .committees-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6rem 1.5rem;text-align:center}
-  .committee-item{padding:.75rem;border-radius:12px;transition:transform .3s cubic-bezier(.22,1,.36,1)}
-  .committee-item:hover{transform:translateY(-6px)}
-  .committee-icon-wrap{width:130px;height:130px;margin:0 auto .75rem;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1), filter .35s ease}
-  .committee-item:hover .committee-icon-wrap{transform:scale(1.08);filter:drop-shadow(0 0 12px rgba(236,219,189,.35))}
+  .committee-item{padding:.75rem;border-radius:12px;transition:background .25s ease}
+  .committee-item:hover{background:rgba(255,255,255,.04)}
+  .committee-icon-wrap{width:130px;height:130px;margin:0 auto .75rem;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:filter .25s ease}
+  .committee-item:hover .committee-icon-wrap{filter:drop-shadow(0 0 10px rgba(236,219,189,.32))}
   .committee-icon-wrap img{width:100%;height:100%;object-fit:contain;filter:url(#beige-filter)}
   .committee-icon-wrap.pna-wrap img{transform:scale(2.65);filter:url(#beige-ultra)}
-  .committee-item h4{font-size:1.25rem;font-weight:700;transition:letter-spacing .3s ease}
-  .committee-item:hover h4{letter-spacing:.03em}
+  .committee-item h4{font-size:1.25rem;font-weight:700}
 
   footer{text-align:center;padding:1.8rem 5%;border-top:1px solid rgba(236,219,189,.2);font-family:'DM Sans',Arial,sans-serif;font-size:.82rem;opacity:.85}
 
@@ -164,11 +161,11 @@
   @media(max-width:600px){
     header{padding:.55rem 4%}
     .brand{font-size:1.45rem;gap:.5rem}
-    .brand-logo-wrap{height:42px}
+    .brand-logo-wrap{height:44px;width:56px}
     .nav-btn{font-size:.98rem;padding:.38rem 1.15rem}
     section{padding:2.8rem 4%}
     .hero-frame{padding:2rem 1rem 2.5rem}
-    .hero-logo-wrap{width:min(230px,68vw)}
+    .hero-logo-wrap{width:min(240px,70vw);height:165px}
     .dates{letter-spacing:.12em}
     .venue{letter-spacing:.16em}
     .committees-grid{grid-template-columns:repeat(2,1fr);gap:1.6rem .75rem}
@@ -183,6 +180,13 @@
 
 <svg width="0" height="0" style="position:absolute">
   <defs>
+    <filter id="beige-clean" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.925
+        0 0 0 0 0.859
+        0 0 0 0 0.741
+       -1.15 -1.15 -1.15 3.45 0" />
+    </filter>
     <filter id="beige-filter" color-interpolation-filters="sRGB">
       <feColorMatrix type="matrix" values="
         0 0 0 0 0.925
@@ -219,16 +223,16 @@
   </div>
 </section>
 
-<section id="registrations" class="reveal">
+<section id="registrations">
   <h2 class="section-title">Registrations</h2>
   <div class="reg-grid">
     <div class="reg-card">
       <div>
-        <h3>PRIVATE<br>DELEGATION</h3>
+        <h3>PRIVATE<br>DELEGATE</h3>
         <p class="reg-sub">Individual Entry</p>
       </div>
       <div class="reg-price">PKR 4,500</div>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfezzZO2ApiZQcZ4sKSFeMtn241mvVl6DMwme162IVebQhroA/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="reg-btn">REGISTER<br>HERE</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfezzZO2ApiZQcZ4sKSFeMtn241mvVl6DMwme162IVebQhroA/viewform?usp=publish-editor&urp=gmail_link" target="_blank" rel="noopener noreferrer" class="reg-btn">REGISTER<br>HERE</a>
     </div>
     <div class="reg-card">
       <div>
@@ -239,7 +243,7 @@
         <span>Delegation:<br>PKR 5,000</span>
         <span>Delegate:<br>PKR 4,500</span>
       </div>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfezzZO2ApiZQcZ4sKSFeMtn241mvVl6DMwme162IVebQhroA/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="reg-btn">REGISTER<br>HERE</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6wdZ_wZrCVDvYSoVafSd_JecAvzqluP2RiqT7qZUVjej3aQ/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="reg-btn">REGISTER<br>HERE</a>
     </div>
     <div class="reg-card">
       <div>
@@ -247,13 +251,13 @@
         <p class="reg-sub">Limited Passes<br>Available</p>
       </div>
       <div class="reg-price">PKR 5,000</div>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfezzZO2ApiZQcZ4sKSFeMtn241mvVl6DMwme162IVebQhroA/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="reg-btn">REGISTER<br>HERE</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSerVF7T37YuZ5S_JJN_k7l5KUH0gZARAUiKoYj9EHQWkf8QrA/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="reg-btn">REGISTER<br>HERE</a>
     </div>
   </div>
   <p class="reg-footnote">FINAL DEADLINE: JANUARY 5TH, 2027 &#10022; OBSERVER PASSES ARE LIMITED &#10022; DELEGATIONS ARE 7-10 DELEGATES &#10022; ALL PRICES MENTIONED ARE PER PERSON</p>
 </section>
 
-<section id="about" class="reveal">
+<section id="about">
   <h2 class="section-title">About Potohar Model United Nations</h2>
   <p class="about-text">Founded in 2021, PMUN has grown across five editions into a flagship institution of the Twin Cities, uniting 1,500+ attendees from across Pakistan for rigorous, well-chaired debate. Beyond committee rooms, our hallmark Concert, Qawali Night, and Formal Dinner—having hosted artists like Maanu, Abdul Hannan, and Hassan Raheem—make PMUN a cultural highlight of the season. Returning for its Legacy Edition (PMUN ’27), the conference offers partners meaningful on-ground engagement alongside a digital reach of 3,000+ followers and 300,000+ views.</p>
   <div class="gallery-grid">
@@ -263,7 +267,7 @@
   </div>
 </section>
 
-<section id="committees" class="reveal">
+<section id="committees">
   <h2 class="section-title">Committees</h2>
   <div class="divider"><span>&#10022;</span></div>
   <div class="committees-grid">
@@ -280,19 +284,6 @@
 </section>
 
 <footer>Potohar Model United Nations VI &bull; January 15–17, 2027 &bull; BCP Potohar Campus, Islamabad</footer>
-
-<script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-
-  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-</script>
 
 </body>
 </html>
