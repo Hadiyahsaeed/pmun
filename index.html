@@ -10,7 +10,381 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
   body{background:#491627 url('bg.png') center top/cover fixed no-repeat;color:#ecdbbd;font-family:'The Seasons','Cormorant Garamond',Georgia,serif;line-height:1.6;overflow-x:hidden}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMUN VI — Potohar Model United Nations '27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+  body{background:#491627 url('bg.png') center top/cover fixed no-repeat;color:#ecdbbd;font-family:'The Seasons','Cormorant Garamond',Georgia,serif;line-height:1.6;overflow-x:hidden}
 
+  @keyframes pageFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Translucent Minimal Header (Logo + PMUN VI + Register only) */
+  header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(56,14,28,.55);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(236,219,189,.18);
+    padding:.55rem 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:1rem;
+    transition:background .25s ease, border-color .25s ease;
+  }
+  header:hover{background:rgba(56,14,28,.75);border-bottom-color:rgba(236,219,189,.32)}
+
+  .brand{display:flex;align-items:center;gap:.9rem;font-size:1.95rem;font-weight:400;letter-spacing:.06em;text-decoration:none;color:#ecdbbd;transition:opacity .2s ease, transform .12s ease}
+  .brand:hover{opacity:.85}
+  .brand:active{transform:scale(.98)}
+  .brand-logo{
+    height:98px;
+    width:auto;
+    object-fit:contain;
+    display:block;
+  }
+
+  .nav-btn{
+    color:#ecdbbd;
+    text-decoration:none;
+    font-size:1.2rem;
+    border:1.5px solid #ecdbbd;
+    padding:.45rem 1.85rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    background:rgba(45,10,22,.45);
+    transition:background .25s ease, color .25s ease, box-shadow .25s ease, transform .12s ease;
+    white-space:nowrap;
+  }
+  .nav-btn:hover{
+    background:#ecdbbd;
+    color:#491627;
+    box-shadow:0 0 18px rgba(236,219,189,.28);
+  }
+  .nav-btn:active{
+    transform:scale(.96);
+    box-shadow:0 0 8px rgba(236,219,189,.2);
+  }
+
+  /* Sections & Dividers */
+  section{padding:3.8rem 5%;max-width:1240px;margin:0 auto}
+  .section-title{text-align:center;font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:700;margin-bottom:.6rem}
+  .divider{display:flex;align-items:center;justify-content:center;gap:.8rem;max-width:580px;margin:0 auto 2.5rem}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:#ecdbbd;opacity:.7}
+  .divider span{font-size:1rem;line-height:1}
+
+  /* Four-Point Star Rule (Committees & President's Note) */
+  .star-heading{text-align:center;font-size:clamp(1.9rem,3.4vw,2.65rem);font-weight:400;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.55rem}
+  .star-rule{display:flex;align-items:center;justify-content:center;max-width:740px;margin:0 auto 2.6rem}
+  .star-rule::before,.star-rule::after{content:"";flex:1;height:1px;background:rgba(236,219,189,.55)}
+  .star-rule svg{width:18px;height:18px;fill:#ecdbbd;margin:0 .65rem;flex-shrink:0}
+
+  /* Pure Fade-In States */
+  .hero-section{
+    max-width:none;
+    width:100%;
+    padding:1.5rem clamp(1rem, 3.5vw, 3.5rem) 2.5rem;
+    opacity:0;
+    animation:pageFadeIn .85s ease forwards;
+  }
+  .fade-section{opacity:0;transition:opacity .8s ease}
+  .fade-section.is-visible{opacity:1}
+
+  /* Hero - Wide Page-Spanning Golden Border with Bigger Main Logo */
+  .hero-frame{
+    width:100%;
+    max-width:1680px;
+    margin:0 auto;
+    border:1.5px solid rgba(236,219,189,.72);
+    padding:clamp(2.2rem, 5vw, 4.2rem) clamp(1rem, 4vw, 3.5rem);
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    background:radial-gradient(circle at 50% 35%, rgba(236,219,189,.05), transparent 68%);
+    transition:border-color .3s ease;
+  }
+  .hero-frame:hover{border-color:#ecdbbd}
+  .hero-logo{
+    width:min(620px, 92vw);
+    height:auto;
+    object-fit:contain;
+    margin:0 auto .6rem;
+    display:block;
+  }
+  .hero-frame h1{font-size:clamp(1.95rem,4.5vw,3.45rem);font-weight:400;margin-bottom:.25rem;line-height:1.15}
+  .motto{font-size:clamp(1.15rem,2.3vw,1.85rem);margin-bottom:1.1rem;letter-spacing:.04em}
+  .hero-frame .divider{margin:0 auto 1.35rem;max-width:min(540px, 90%)}
+  .dates{font-size:clamp(.72rem,3.2vw,1.65rem);letter-spacing:clamp(.04em, .35vw, .24em);margin-bottom:.85rem;white-space:nowrap}
+  .venue{font-size:clamp(.75rem,1.4vw,1.05rem);letter-spacing:clamp(.14em, .6vw, .48em);text-transform:uppercase}
+
+  /* Registrations */
+  .reg-heading{text-align:center;font-size:clamp(1.85rem,3.2vw,2.55rem);font-weight:400;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2rem}
+  .reg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:1.6rem}
+  .reg-card{
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(4px);
+    border:1px solid rgba(236,219,189,.45);
+    border-radius:8px;
+    padding:2rem 1.5rem 1.6rem;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    align-items:center;
+    min-height:345px;
+    transition:border-color .25s ease, background .25s ease, box-shadow .25s ease;
+  }
+  .reg-card:hover{
+    border-color:#ecdbbd;
+    background:rgba(255,255,255,.09);
+    box-shadow:0 8px 28px rgba(0,0,0,.35), inset 0 0 18px rgba(236,219,189,.06);
+  }
+  .reg-card h3{font-size:clamp(1.45rem,2.1vw,1.85rem);font-weight:400;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;margin-bottom:.3rem}
+  .reg-sub{font-family:'DM Sans',Arial,sans-serif;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+  .reg-price{font-size:clamp(2.1rem,3.3vw,3.1rem);font-weight:400;letter-spacing:.04em;line-height:1.15;margin:1.5rem 0}
+  .reg-price-dual{display:flex;flex-direction:column;gap:.45rem;margin:1.2rem 0}
+  .reg-price-dual span{display:block;font-size:clamp(1.35rem,2vw,1.75rem);font-weight:400;letter-spacing:.04em;line-height:1.25}
+  .reg-btn{
+    display:inline-block;
+    width:100%;
+    max-width:300px;
+    background:rgba(102,18,30,.82);
+    border:1px solid rgba(236,219,189,.65);
+    border-radius:3px;
+    color:#ecdbbd;
+    text-decoration:none;
+    font-family:'DM Sans',Arial,sans-serif;
+    font-size:.78rem;
+    font-weight:500;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    padding:.78rem 1rem;
+    transition:background .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease, transform .12s ease;
+  }
+  .reg-btn:hover{
+    background:#7d1626;
+    border-color:#ecdbbd;
+    color:#fff4df;
+    box-shadow:0 0 18px rgba(155,24,43,.45);
+  }
+  .reg-btn:active{
+    transform:scale(.96);
+    background:#540d18;
+  }
+
+  .reg-footnote{text-align:center;font-family:'DM Sans',Arial,sans-serif;font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;opacity:.92;margin-top:1.4rem;line-height:1.6}
+
+  /* About */
+  .about-text{max-width:1040px;margin:0 auto 2.4rem;text-align:center;font-size:clamp(1.08rem,1.8vw,1.38rem);line-height:1.6}
+  .gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+  .gallery-slot{border:2px solid rgba(236,219,189,.8);border-radius:14px;overflow:hidden;height:310px;transition:border-color .25s ease, box-shadow .25s ease}
+  .gallery-slot:hover{border-color:#ecdbbd;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+  .gallery-slot.wide{grid-column:1/-1;height:360px}
+  .gallery-slot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
+  .gallery-slot:hover img{transform:scale(1.03)}
+
+  /* Committees - Solid #ecdbbd Beige Across All 9 Logos */
+  .committees-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6rem 1.8rem;text-align:center;max-width:1060px;margin:0 auto}
+  .committee-item{padding:.5rem;border-radius:12px;transition:background .25s ease}
+  .committee-item:hover{background:rgba(255,255,255,.04)}
+  .committee-icon-wrap{width:142px;height:142px;margin:0 auto .55rem;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:filter .25s ease}
+  .committee-item:hover .committee-icon-wrap{filter:drop-shadow(0 0 10px rgba(236,219,189,.32))}
+  .committee-icon-wrap img{width:100%;height:100%;object-fit:contain;filter:url(#beige-uniform)}
+  .committee-item.pna-item .committee-icon-wrap img{transform:scale(1.22);filter:url(#beige-uniform)}
+  .committee-item h4{font-size:clamp(1.05rem,1.4vw,1.25rem);font-weight:400;text-transform:uppercase;letter-spacing:.06em}
+
+  /* President's Note */
+  .note-frame{
+    border:1px solid rgba(236,219,189,.45);
+    padding:3.2rem 2.5rem;
+    text-align:center;
+    transition:border-color .3s ease;
+  }
+  .note-frame:hover{border-color:rgba(236,219,189,.75)}
+  .note-body{max-width:920px;margin:0 auto;font-size:clamp(1.12rem,1.85vw,1.42rem);line-height:1.58;font-weight:400}
+  .note-body p{margin-bottom:1.25rem}
+  .note-signoff{margin-top:2rem;font-size:clamp(1.15rem,1.8vw,1.4rem);line-height:1.45}
+
+  footer{text-align:center;padding:1.8rem 5%;border-top:1px solid rgba(236,219,189,.2);font-family:'DM Sans',Arial,sans-serif;font-size:.82rem;opacity:.85}
+
+  /* Tablet & Mobile Responsive */
+  @media(max-width:960px){
+    .reg-grid{grid-template-columns:1fr;gap:1.5rem}
+    .reg-card{min-height:auto;padding:1.8rem 1.3rem}
+    .committees-grid{grid-template-columns:repeat(2,1fr);gap:2rem 1rem}
+  }
+  @media(max-width:600px){
+    header{padding:.55rem 4%}
+    .brand{font-size:1.45rem;gap:.6rem}
+    .brand-logo{height:64px}
+    .nav-btn{font-size:.98rem;padding:.38rem 1.15rem}
+    section{padding:2.8rem 4%}
+    .hero-section{padding:1rem .85rem 2rem}
+    .hero-frame{padding:2rem .75rem 2.5rem}
+    .hero-logo{width:min(400px,86vw)}
+    .dates{font-size:clamp(.68rem,3.3vw,.95rem);letter-spacing:.03em}
+    .committees-grid{grid-template-columns:repeat(2,1fr);gap:1.6rem .75rem}
+    .committee-icon-wrap{width:105px;height:105px}
+    .committee-item h4{font-size:1rem}
+    .gallery-grid{grid-template-columns:1fr}
+    .gallery-slot,.gallery-slot.wide{height:230px}
+    .note-frame{padding:2rem 1.15rem}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- Uniform #ecdbbd beige + strong alpha clamp so semi-transparent pixels in PNA lock to solid #ecdbbd -->
+    <filter id="beige-uniform" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.925
+        0 0 0 0 0.859
+        0 0 0 0 0.741
+       -2.8 -2.8 -2.8 8.4 0" />
+      <feComponentTransfer>
+        <feFuncA type="gamma" amplitude="1" exponent="0.12" offset="0" />
+      </feComponentTransfer>
+    </filter>
+  </defs>
+</svg>
+
+<header>
+  <a href="#" class="brand">
+    <img class="brand-logo" src="pmun.png" alt="PMUN">
+    <span>PMUN VI</span>
+  </a>
+  <a href="#registrations" class="nav-btn">Register</a>
+</header>
+
+<section class="hero-section">
+  <div class="hero-frame">
+    <img class="hero-logo" src="pmun.png" alt="PMUN VI">
+    <h1>Potohar Model United Nations VI</h1>
+    <p class="motto">Sic . Magna . Manent</p>
+    <div class="divider"><span>&#10022;</span></div>
+    <div class="dates">J A N U A R Y &nbsp; 1 5 | 1 6 | 1 7<sup>TH</sup>, &nbsp; 2 0 2 7</div>
+    <div class="venue">BCP POTOHAR CAMPUS, ISLAMABAD</div>
+  </div>
+</section>
+
+<section id="registrations" class="fade-section">
+  <h2 class="reg-heading">REGISTRATIONS</h2>
+
+  <div class="reg-grid">
+    <div class="reg-card">
+      <div>
+        <h3>PRIVATE DELEGATE</h3>
+        <p class="reg-sub">INDIVIDUAL ENTRY</p>
+      </div>
+      <div class="reg-price">PKR 4,500</div>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfezzZO2ApiZQcZ4sKSFeMtn241mvVl6DMwme162IVebQhroA/viewform?usp=publish-editor&urp=gmail_link" target="_blank" rel="noopener noreferrer" class="reg-btn">APPLY AS PRIVATE DELEGATE</a>
+    </div>
+
+    <div class="reg-card">
+      <div>
+        <h3>DELEGATION</h3>
+        <p class="reg-sub">INSTITUTIONAL &amp; TEAM</p>
+      </div>
+      <div class="reg-price-dual">
+        <span>DELEGATION: PKR 5,000</span>
+        <span>DELEGATE: PKR 4,500</span>
+      </div>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6wdZ_wZrCVDvYSoVafSd_JecAvzqluP2RiqT7qZUVjej3aQ/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="reg-btn">REGISTER A DELEGATION</a>
+    </div>
+
+    <div class="reg-card">
+      <div>
+        <h3>OBSERVER</h3>
+        <p class="reg-sub">LIMITED PASSES AVAILABLE</p>
+      </div>
+      <div class="reg-price">PKR 5,000</div>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSerVF7T37YuZ5S_JJN_k7l5KUH0gZARAUiKoYj9EHQWkf8QrA/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="reg-btn">APPLY AS OBSERVER</a>
+    </div>
+  </div>
+
+  <p class="reg-footnote">FINAL DEADLINE: JANUARY 5TH, 2027 &#10022; OBSERVER PASSES ARE LIMITED &#10022; DELEGATIONS ALLOCATED FIRST COME, FIRST SERVED</p>
+</section>
+
+<section id="about" class="fade-section">
+  <h2 class="section-title">About Potohar Model United Nations</h2>
+  <p class="about-text">Founded in 2021, PMUN has grown across five editions into a flagship institution of the Twin Cities, uniting 1,500+ attendees from across Pakistan for rigorous, well-chaired debate. Beyond committee rooms, our hallmark Concert, Qawali Night, and Formal Dinner—having hosted artists like Maanu, Abdul Hannan, and Hassan Raheem—make PMUN a cultural highlight of the season. Returning for its Legacy Edition (PMUN ’27), the conference offers partners meaningful on-ground engagement alongside a digital reach of 3,000+ followers and 300,000+ views.</p>
+  <div class="gallery-grid">
+    <div class="gallery-slot wide"><img src="img1.JPG" alt="PMUN Event 1"></div>
+    <div class="gallery-slot"><img src="img2.JPG" alt="PMUN Event 2"></div>
+    <div class="gallery-slot"><img src="img3.JPG" alt="PMUN Event 3"></div>
+  </div>
+</section>
+
+<section id="committees" class="fade-section">
+  <h2 class="star-heading">COMMITTEES</h2>
+  <div class="star-rule">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
+  </div>
+  <div class="committees-grid">
+    <div class="committee-item"><div class="committee-icon-wrap"><img src="unsc.png" alt="UNSC"></div><h4>UNSC (Round Table)</h4></div>
+    <div class="committee-item"><div class="committee-icon-wrap"><img src="unhrc.png" alt="UNHRC"></div><h4>UNHRC</h4></div>
+    <div class="committee-item"><div class="committee-icon-wrap"><img src="uncsw.png" alt="UNCSW"></div><h4>UNCSW</h4></div>
+    <div class="committee-item"><div class="committee-icon-wrap"><img src="unlegal.png" alt="UN Legal"></div><h4>UN Legal</h4></div>
+    <div class="committee-item"><div class="committee-icon-wrap"><img src="disec.png" alt="DISEC"></div><h4>DISEC</h4></div>
+    <div class="committee-item"><div class="committee-icon-wrap"><img src="sepcol.png" alt="SPECPOL"></div><h4>SPECPOL</h4></div>
+    <div class="committee-item pna-item"><div class="committee-icon-wrap"><img src="pna.png" alt="PNA"></div><h4>PNA</h4></div>
+    <div class="committee-item"><div class="committee-icon-wrap"><img src="icac.png" alt="ICAC"></div><h4>ICAC</h4></div>
+    <div class="committee-item"><div class="committee-icon-wrap"><img src="sochum.png" alt="SOCHUM"></div><h4>SOCHUM (Junior)</h4></div>
+  </div>
+</section>
+
+<section id="presidents-note" class="fade-section">
+  <div class="note-frame">
+    <h2 class="star-heading">PRESIDENT'S NOTE</h2>
+    <div class="star-rule">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
+    </div>
+    <div class="note-body">
+      <p>Hello delegates, your president for PMUN '27 this side.</p>
+      <p>Unlike people who dodge committee sessions, I genuinely live for the floor (my friends beg me to come out once). Give me a heated agenda and a controversial country, and it's done. Though of course after the sessions you'll find me right next to the stage.</p>
+      <p>Here's the thing I want every single one of you to know before you step through those gates: once you enter a MUN, you enter a completely different world. It's a world that calls for all-night efforts and gives you lifetime friendships; a world that, once it pulls you in, you genuinely may not want to leave. And my goal for this PMUN is exactly that, to make it a conference that pulls you into that exact magic so you can walk away with stories you won't stop talking about.<br>We're here to make PMUN the undisputed best in the Twin Cities; especially this edition.</p>
+      <p>So bring on your energy and trust me we are more than ready for it.<br>Good luck!</p>
+      <div class="note-signoff">
+        Aman Shahzad<br>
+        President<br>
+        PMUN '27
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Potohar Model United Nations VI &bull; January 15–17, 2027 &bull; BCP Potohar Campus, Islamabad</footer>
+
+<script>
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        fadeObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-section').forEach((sec) => fadeObserver.observe(sec));
+</script>
+
+</body>
+</html>
   @keyframes pageFadeIn {
     from { opacity: 0; }
     to { opacity: 1; }
