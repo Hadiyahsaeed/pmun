@@ -11,6 +11,11 @@
   *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
   body{background:#491627 url('bg.png') center top/cover fixed no-repeat;color:#ecdbbd;font-family:'The Seasons','Cormorant Garamond',Georgia,serif;line-height:1.6;overflow-x:hidden}
 
+  @keyframes pageFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
   /* Translucent Minimal Header (Logo + PMUN VI + Register only) */
   header{
     position:sticky;
@@ -29,7 +34,7 @@
   }
   header:hover{background:rgba(56,14,28,.75);border-bottom-color:rgba(236,219,189,.32)}
 
-  .brand{display:flex;align-items:center;gap:.75rem;font-size:1.85rem;font-weight:400;letter-spacing:.06em;text-decoration:none;color:#ecdbbd;transition:opacity .2s ease}
+  .brand{display:flex;align-items:center;gap:.75rem;font-size:1.85rem;font-weight:400;letter-spacing:.06em;text-decoration:none;color:#ecdbbd;transition:opacity .2s ease, transform .12s ease}
   .brand:hover{opacity:.85}
   .brand:active{transform:scale(.98)}
   .brand-logo-wrap{height:56px;width:72px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -65,8 +70,12 @@
   .divider::before,.divider::after{content:"";flex:1;height:1px;background:#ecdbbd;opacity:.7}
   .divider span{font-size:1rem;line-height:1}
 
+  /* Pure Fade-In States (Zero Jumping / Zero Translation) */
+  .hero-section{padding-top:2rem;padding-bottom:3rem;opacity:0;animation:pageFadeIn .85s ease forwards}
+  .fade-section{opacity:0;transition:opacity .8s ease}
+  .fade-section.is-visible{opacity:1}
+
   /* Hero - Crisp, Still, Undistorted Logo */
-  .hero-section{padding-top:2rem;padding-bottom:3rem}
   .hero-frame{
     border:1px solid rgba(236,219,189,.7);
     padding:2.8rem 1.5rem 3.4rem;
@@ -223,7 +232,7 @@
   </div>
 </section>
 
-<section id="registrations">
+<section id="registrations" class="fade-section">
   <h2 class="section-title">Registrations</h2>
   <div class="reg-grid">
     <div class="reg-card">
@@ -257,7 +266,7 @@
   <p class="reg-footnote">FINAL DEADLINE: JANUARY 5TH, 2027 &#10022; OBSERVER PASSES ARE LIMITED &#10022; DELEGATIONS ARE 7-10 DELEGATES &#10022; ALL PRICES MENTIONED ARE PER PERSON</p>
 </section>
 
-<section id="about">
+<section id="about" class="fade-section">
   <h2 class="section-title">About Potohar Model United Nations</h2>
   <p class="about-text">Founded in 2021, PMUN has grown across five editions into a flagship institution of the Twin Cities, uniting 1,500+ attendees from across Pakistan for rigorous, well-chaired debate. Beyond committee rooms, our hallmark Concert, Qawali Night, and Formal Dinner—having hosted artists like Maanu, Abdul Hannan, and Hassan Raheem—make PMUN a cultural highlight of the season. Returning for its Legacy Edition (PMUN ’27), the conference offers partners meaningful on-ground engagement alongside a digital reach of 3,000+ followers and 300,000+ views.</p>
   <div class="gallery-grid">
@@ -267,7 +276,7 @@
   </div>
 </section>
 
-<section id="committees">
+<section id="committees" class="fade-section">
   <h2 class="section-title">Committees</h2>
   <div class="divider"><span>&#10022;</span></div>
   <div class="committees-grid">
@@ -284,6 +293,19 @@
 </section>
 
 <footer>Potohar Model United Nations VI &bull; January 15–17, 2027 &bull; BCP Potohar Campus, Islamabad</footer>
+
+<script>
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        fadeObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-section').forEach((sec) => fadeObserver.observe(sec));
+</script>
 
 </body>
 </html>
