@@ -77,6 +77,12 @@
   .divider::before,.divider::after{content:"";flex:1;height:1px;background:#ecdbbd;opacity:.7}
   .divider span{font-size:1rem;line-height:1}
 
+  /* Four-Point Star Rule (Committees & President's Note) */
+  .star-heading{text-align:center;font-size:clamp(1.9rem,3.4vw,2.65rem);font-weight:400;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.55rem}
+  .star-rule{display:flex;align-items:center;justify-content:center;max-width:740px;margin:0 auto 2.6rem}
+  .star-rule::before,.star-rule::after{content:"";flex:1;height:1px;background:rgba(236,219,189,.55)}
+  .star-rule svg{width:18px;height:18px;fill:#ecdbbd;margin:0 .65rem;flex-shrink:0}
+
   /* Pure Fade-In States */
   .hero-section{padding-top:2rem;padding-bottom:3rem;opacity:0;animation:pageFadeIn .85s ease forwards}
   .fade-section{opacity:0;transition:opacity .8s ease}
@@ -109,43 +115,61 @@
   .venue{font-size:clamp(.82rem,1.4vw,1.05rem);letter-spacing:.42em;text-transform:uppercase}
 
   /* Registrations */
-  .reg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2rem;margin-bottom:1.4rem}
+  .reg-heading{text-align:center;font-size:clamp(1.85rem,3.2vw,2.55rem);font-weight:400;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2rem}
+  .reg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:2.4rem}
   .reg-card{
-    background:rgba(255,255,255,.07);
+    background:rgba(255,255,255,.05);
     backdrop-filter:blur(4px);
-    border:1px solid rgba(236,219,189,.6);
-    padding:2.2rem 1.5rem 1.8rem;
+    border:1px solid rgba(236,219,189,.45);
+    border-radius:8px;
+    padding:2rem 1.5rem 1.6rem;
     text-align:center;
     display:flex;
     flex-direction:column;
     justify-content:space-between;
-    min-height:420px;
+    align-items:center;
+    min-height:330px;
     transition:border-color .25s ease, background .25s ease, box-shadow .25s ease;
   }
   .reg-card:hover{
     border-color:#ecdbbd;
-    background:rgba(255,255,255,.11);
+    background:rgba(255,255,255,.09);
     box-shadow:0 8px 28px rgba(0,0,0,.35), inset 0 0 18px rgba(236,219,189,.06);
   }
-  .reg-card h3{font-size:clamp(1.75rem,2.5vw,2.05rem);font-weight:400;line-height:1.12;margin-bottom:.35rem}
-  .reg-sub{font-size:1.18rem;opacity:.92}
-  .reg-price{font-size:clamp(1.95rem,2.8vw,2.25rem);font-weight:400;line-height:1.25;margin:1rem 0}
-  .reg-price span{display:block;font-size:clamp(1.45rem,2.1vw,1.65rem);line-height:1.25}
-  .reg-price span+span{margin-top:.45rem}
+  .reg-card h3{font-size:clamp(1.45rem,2.1vw,1.85rem);font-weight:400;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;margin-bottom:.3rem}
+  .reg-sub{font-family:'DM Sans',Arial,sans-serif;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+  .reg-price{font-size:clamp(2.1rem,3.3vw,3.1rem);font-weight:400;letter-spacing:.04em;line-height:1.15;margin:1.5rem 0}
   .reg-btn{
-    display:block;
+    display:inline-block;
     width:100%;
-    background:#491627;
-    border:1px solid #ecdbbd;
+    max-width:300px;
+    background:rgba(56,14,28,.75);
+    border:1px solid rgba(236,219,189,.55);
+    border-radius:3px;
     color:#ecdbbd;
     text-decoration:none;
-    font-size:1.45rem;
-    font-weight:700;
-    line-height:1.18;
-    padding:.9rem;
-    transition:background .25s ease, color .25s ease, box-shadow .25s ease, transform .12s ease;
+    font-family:'DM Sans',Arial,sans-serif;
+    font-size:.78rem;
+    font-weight:500;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    padding:.78rem 1rem;
+    transition:background .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease, transform .12s ease;
   }
-  .reg-footnote{text-align:center;font-family:'DM Sans',Arial,sans-serif;font-size:.78rem;letter-spacing:.06em;opacity:.95;margin-top:1.2rem;line-height:1.6}
+
+  .diamond-rule{display:flex;align-items:center;justify-content:center;max-width:1120px;margin:0 auto 2.4rem}
+  .diamond-rule::before,.diamond-rule::after{content:"";flex:1;height:1px;background:rgba(236,219,189,.35)}
+  .diamond-shape{width:10px;height:10px;border:1px solid rgba(236,219,189,.7);transform:rotate(45deg);margin:0 .65rem;flex-shrink:0}
+
+  .tiers-grid{display:grid;grid-template-columns:1fr 1px 1fr;max-width:960px;margin:0 auto 2.2rem;align-items:center}
+  .tiers-divider{width:1px;height:100%;min-height:175px;background:rgba(236,219,189,.3)}
+  .tier-col{text-align:center;padding:.5rem 2rem}
+  .tier-col h4{font-size:clamp(1.2rem,2vw,1.55rem);font-weight:400;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.25rem}
+  .tier-dates{font-family:'DM Sans',Arial,sans-serif;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;opacity:.82;margin-bottom:1.05rem}
+  .tier-list{list-style:none;font-size:clamp(1.05rem,1.65vw,1.3rem);line-height:1.55}
+  .tier-list li{margin-bottom:.15rem}
+
+  .reg-footnote{text-align:center;font-family:'DM Sans',Arial,sans-serif;font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;opacity:.92;margin-top:1.4rem;line-height:1.6}
 
   /* About */
   .about-text{max-width:1040px;margin:0 auto 2.4rem;text-align:center;font-size:clamp(1.08rem,1.8vw,1.38rem);line-height:1.6}
@@ -156,22 +180,37 @@
   .gallery-slot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
   .gallery-slot:hover img{transform:scale(1.03)}
 
-  /* Committees */
-  .committees-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6rem 1.5rem;text-align:center}
-  .committee-item{padding:.75rem;border-radius:12px;transition:background .25s ease}
+  /* Committees - Uniform Beige & Balanced PNA */
+  .committees-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6rem 1.8rem;text-align:center;max-width:1060px;margin:0 auto}
+  .committee-item{padding:.5rem;border-radius:12px;transition:background .25s ease}
   .committee-item:hover{background:rgba(255,255,255,.04)}
-  .committee-icon-wrap{width:130px;height:130px;margin:0 auto .75rem;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:filter .25s ease}
+  .committee-icon-wrap{width:142px;height:142px;margin:0 auto .55rem;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:filter .25s ease}
   .committee-item:hover .committee-icon-wrap{filter:drop-shadow(0 0 10px rgba(236,219,189,.32))}
-  .committee-icon-wrap img{width:100%;height:100%;object-fit:contain;filter:url(#beige-filter)}
-  .committee-icon-wrap.pna-wrap img{transform:scale(2.65);filter:url(#beige-ultra)}
-  .committee-item h4{font-size:1.25rem;font-weight:700}
+  .committee-icon-wrap img{width:100%;height:100%;object-fit:contain;filter:url(#beige-uniform)}
+  .committee-icon-wrap.pna-wrap img{transform:scale(1.15);filter:url(#beige-uniform)}
+  .committee-item h4{font-size:clamp(1.1rem,1.5vw,1.35rem);font-weight:400;letter-spacing:.02em}
+
+  /* President's Note */
+  .note-frame{
+    border:1px solid rgba(236,219,189,.45);
+    padding:3.2rem 2.5rem;
+    text-align:center;
+    transition:border-color .3s ease;
+  }
+  .note-frame:hover{border-color:rgba(236,219,189,.75)}
+  .note-body{max-width:920px;margin:0 auto;font-size:clamp(1.12rem,1.85vw,1.42rem);line-height:1.58;font-weight:400}
+  .note-body p{margin-bottom:1.25rem}
+  .note-signoff{margin-top:2rem;font-size:clamp(1.15rem,1.8vw,1.4rem);line-height:1.45}
 
   footer{text-align:center;padding:1.8rem 5%;border-top:1px solid rgba(236,219,189,.2);font-family:'DM Sans',Arial,sans-serif;font-size:.82rem;opacity:.85}
 
   /* Tablet & Mobile Responsive */
   @media(max-width:960px){
-    .reg-grid{grid-template-columns:1fr;gap:1.75rem}
+    .reg-grid{grid-template-columns:1fr;gap:1.5rem}
     .reg-card{min-height:auto;padding:1.8rem 1.3rem}
+    .tiers-grid{grid-template-columns:1fr;gap:1.8rem}
+    .tiers-divider{width:100%;height:1px;min-height:1px;max-width:280px;margin:0 auto}
+    .tier-col{padding:.25rem .5rem}
     .committees-grid{grid-template-columns:repeat(2,1fr);gap:2rem 1rem}
   }
   @media(max-width:600px){
@@ -185,10 +224,11 @@
     .dates{letter-spacing:.12em}
     .venue{letter-spacing:.16em}
     .committees-grid{grid-template-columns:repeat(2,1fr);gap:1.6rem .75rem}
-    .committee-icon-wrap{width:100px;height:100px}
-    .committee-item h4{font-size:1.1rem}
+    .committee-icon-wrap{width:105px;height:105px}
+    .committee-item h4{font-size:1.05rem}
     .gallery-grid{grid-template-columns:1fr}
     .gallery-slot,.gallery-slot.wide{height:230px}
+    .note-frame{padding:2rem 1.15rem}
   }
 </style>
 </head>
@@ -204,21 +244,13 @@
         0 0 0 0 0.741
        -1.65 -1.65 -1.65 4.95 0" />
     </filter>
-    <!-- Standard beige filter for dark/blue/gold committee emblems -->
-    <filter id="beige-filter" color-interpolation-filters="sRGB">
+    <!-- Uniform #ecdbbd beige filter for all committee emblems regardless of original color -->
+    <filter id="beige-uniform" color-interpolation-filters="sRGB">
       <feColorMatrix type="matrix" values="
         0 0 0 0 0.925
         0 0 0 0 0.859
         0 0 0 0 0.741
-       -0.4 -0.4 -0.4 1.15 0" />
-    </filter>
-    <!-- High-boost beige filter for pale PNA emblem -->
-    <filter id="beige-ultra" color-interpolation-filters="sRGB">
-      <feColorMatrix type="matrix" values="
-        0 0 0 0 0.925
-        0 0 0 0 0.859
-        0 0 0 0 0.741
-       -4.5 -4.5 -4.5 13.4 0" />
+       -1.5 -1.5 -1.5 4.5 0" />
     </filter>
   </defs>
 </svg>
@@ -243,37 +275,66 @@
 </section>
 
 <section id="registrations" class="fade-section">
-  <h2 class="section-title">Registrations</h2>
+  <h2 class="reg-heading">REGISTRATIONS</h2>
+
   <div class="reg-grid">
     <div class="reg-card">
       <div>
-        <h3>PRIVATE<br>DELEGATE</h3>
-        <p class="reg-sub">Individual Entry</p>
+        <h3>PRIVATE DELEGATE</h3>
+        <p class="reg-sub">INDIVIDUAL ENTRY</p>
       </div>
       <div class="reg-price">PKR 4,500</div>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfezzZO2ApiZQcZ4sKSFeMtn241mvVl6DMwme162IVebQhroA/viewform?usp=publish-editor&urp=gmail_link" target="_blank" rel="noopener noreferrer" class="reg-btn">REGISTER<br>HERE</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfezzZO2ApiZQcZ4sKSFeMtn241mvVl6DMwme162IVebQhroA/viewform?usp=publish-editor&urp=gmail_link" target="_blank" rel="noopener noreferrer" class="reg-btn">APPLY AS PRIVATE DELEGATE</a>
     </div>
+
     <div class="reg-card">
       <div>
         <h3>DELEGATION</h3>
-        <p class="reg-sub">Institutional &amp; Team</p>
+        <p class="reg-sub">INSTITUTIONAL &amp; TEAM</p>
       </div>
-      <div class="reg-price">
-        <span>Delegation:<br>PKR 5,000</span>
-        <span>Delegate:<br>PKR 4,500</span>
-      </div>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6wdZ_wZrCVDvYSoVafSd_JecAvzqluP2RiqT7qZUVjej3aQ/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="reg-btn">REGISTER<br>HERE</a>
+      <div class="reg-price">PKR 5,000</div>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6wdZ_wZrCVDvYSoVafSd_JecAvzqluP2RiqT7qZUVjej3aQ/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="reg-btn">REGISTER A DELEGATION</a>
     </div>
+
     <div class="reg-card">
       <div>
         <h3>OBSERVER</h3>
-        <p class="reg-sub">Limited Passes<br>Available</p>
+        <p class="reg-sub">LIMITED PASSES AVAILABLE</p>
       </div>
       <div class="reg-price">PKR 5,000</div>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSerVF7T37YuZ5S_JJN_k7l5KUH0gZARAUiKoYj9EHQWkf8QrA/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="reg-btn">REGISTER<br>HERE</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSerVF7T37YuZ5S_JJN_k7l5KUH0gZARAUiKoYj9EHQWkf8QrA/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="reg-btn">APPLY AS OBSERVER</a>
     </div>
   </div>
-  <p class="reg-footnote">EARLY BIRD DEADLINE: DECEMBER 25TH, 2026 &#10022; OBSERVER PASSES ARE LIMITED &#10022; DELEGATIONS ARE 7-10 DELEGATES &#10022; ALL PRICES MENTIONED ARE PER PERSON</p>
+
+  <div class="diamond-rule"><span class="diamond-shape"></span></div>
+
+  <div class="tiers-grid">
+    <div class="tier-col">
+      <h4>EARLY BIRD REGISTRATION</h4>
+      <p class="tier-dates">UP TO DECEMBER 25TH, 2026</p>
+      <ul class="tier-list">
+        <li>Delegate &mdash; PKR 4,000</li>
+        <li>Private Delegate &mdash; PKR 4,500</li>
+        <li>Delegation &mdash; PKR 5,000</li>
+        <li>Observer &mdash; PKR 5,000</li>
+      </ul>
+    </div>
+
+    <div class="tiers-divider"></div>
+
+    <div class="tier-col">
+      <h4>REGULAR REGISTRATION</h4>
+      <p class="tier-dates">DECEMBER 26TH, 2026 &ndash; JANUARY 5TH, 2027</p>
+      <ul class="tier-list">
+        <li>Delegate &mdash; PKR 4,500</li>
+        <li>Private Delegate &mdash; PKR 5,000</li>
+        <li>Delegation &mdash; PKR 5,500</li>
+        <li>Observer &mdash; PKR 5,500</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="reg-footnote">FINAL DEADLINE: JANUARY 5TH, 2027 &#10022; OBSERVER PASSES ARE LIMITED &#10022; DELEGATIONS ALLOCATED FIRST COME, FIRST SERVED</p>
 </section>
 
 <section id="about" class="fade-section">
@@ -287,8 +348,10 @@
 </section>
 
 <section id="committees" class="fade-section">
-  <h2 class="section-title">Committees</h2>
-  <div class="divider"><span>&#10022;</span></div>
+  <h2 class="star-heading">COMMITTEES</h2>
+  <div class="star-rule">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
+  </div>
   <div class="committees-grid">
     <div class="committee-item"><div class="committee-icon-wrap"><img src="unsc.png" alt="UNSC"></div><h4>UNSC (Round Table)</h4></div>
     <div class="committee-item"><div class="committee-icon-wrap"><img src="unhrc.png" alt="UNHRC"></div><h4>UNHRC</h4></div>
@@ -299,6 +362,26 @@
     <div class="committee-item"><div class="committee-icon-wrap pna-wrap"><img src="pna.png" alt="PNA"></div><h4>PNA</h4></div>
     <div class="committee-item"><div class="committee-icon-wrap"><img src="icac.png" alt="ICAC"></div><h4>ICAC</h4></div>
     <div class="committee-item"><div class="committee-icon-wrap"><img src="sochum.png" alt="SOCHUM"></div><h4>SOCHUM (Junior)</h4></div>
+  </div>
+</section>
+
+<section id="presidents-note" class="fade-section">
+  <div class="note-frame">
+    <h2 class="star-heading">PRESIDENT'S NOTE</h2>
+    <div class="star-rule">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
+    </div>
+    <div class="note-body">
+      <p>Hello delegates, your president for Pmun 27 this side</p>
+      <p>Unlike people who dodge committee sessions, I genuinely live for the floor (my friends beg me to come out once) Give me a heated agenda and a controversial country, and its done. Though ofc after the sessions you'll find me right next to the stage.</p>
+      <p>Here's the thing I want every single one of you to know before you step through those gates: once you enter a MUN, you enter a completely different world. It's a world that calls for all night efforts and gives u lifetime friendships;a world that, once it pulls you in, you genuinely may not want to leave. And my goal for this PMUN is exactly that,to make it a conference that pulls you into that exact magic so you can walk away with stories you won't stop talking about.<br>We're here to make PMUN the undisputed best in the Twin Cities;especially this edition.</p>
+      <p>So bring on your engery and trust me we are more than ready for it.<br>Good luck!</p>
+      <div class="note-signoff">
+        Aman Shahzad<br>
+        President<br>
+        PMUN '27
+      </div>
+    </div>
   </div>
 </section>
 
