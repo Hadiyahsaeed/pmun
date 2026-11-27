@@ -25,7 +25,7 @@
     backdrop-filter:blur(12px);
     -webkit-backdrop-filter:blur(12px);
     border-bottom:1px solid rgba(236,219,189,.18);
-    padding:.6rem 5%;
+    padding:.55rem 5%;
     display:flex;
     justify-content:space-between;
     align-items:center;
@@ -34,17 +34,14 @@
   }
   header:hover{background:rgba(56,14,28,.75);border-bottom-color:rgba(236,219,189,.32)}
 
-  .brand{display:flex;align-items:center;gap:.75rem;font-size:1.85rem;font-weight:400;letter-spacing:.06em;text-decoration:none;color:#ecdbbd;transition:opacity .2s ease, transform .12s ease}
+  .brand{display:flex;align-items:center;gap:.85rem;font-size:1.9rem;font-weight:400;letter-spacing:.06em;text-decoration:none;color:#ecdbbd;transition:opacity .2s ease, transform .12s ease}
   .brand:hover{opacity:.85}
   .brand:active{transform:scale(.98)}
-  .brand-logo-wrap{height:58px;width:76px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-  .brand-logo-wrap img{
-    width:100%;
-    height:100%;
+  .brand-logo{
+    height:82px;
+    width:auto;
     object-fit:contain;
-    transform:scale(1.75);
-    filter:url(#beige-sharp) contrast(1.35) brightness(1.15);
-    image-rendering:-webkit-optimize-contrast;
+    display:block;
   }
 
   .nav-btn{
@@ -60,12 +57,12 @@
     transition:background .25s ease, color .25s ease, box-shadow .25s ease, transform .12s ease;
     white-space:nowrap;
   }
-  .nav-btn:hover,.reg-btn:hover{
+  .nav-btn:hover{
     background:#ecdbbd;
     color:#491627;
     box-shadow:0 0 18px rgba(236,219,189,.28);
   }
-  .nav-btn:active,.reg-btn:active{
+  .nav-btn:active{
     transform:scale(.96);
     box-shadow:0 0 8px rgba(236,219,189,.2);
   }
@@ -84,14 +81,23 @@
   .star-rule svg{width:18px;height:18px;fill:#ecdbbd;margin:0 .65rem;flex-shrink:0}
 
   /* Pure Fade-In States */
-  .hero-section{padding-top:2rem;padding-bottom:3rem;opacity:0;animation:pageFadeIn .85s ease forwards}
+  .hero-section{
+    max-width:none;
+    width:100%;
+    padding:1.5rem clamp(1rem, 3.5vw, 3.5rem) 2.5rem;
+    opacity:0;
+    animation:pageFadeIn .85s ease forwards;
+  }
   .fade-section{opacity:0;transition:opacity .8s ease}
   .fade-section.is-visible{opacity:1}
 
-  /* Hero */
+  /* Hero - Wide Page-Spanning Golden Border with Padding */
   .hero-frame{
-    border:1px solid rgba(236,219,189,.7);
-    padding:2.8rem 1.5rem 3.4rem;
+    width:100%;
+    max-width:1680px;
+    margin:0 auto;
+    border:1.5px solid rgba(236,219,189,.72);
+    padding:clamp(2.2rem, 5vw, 4.2rem) clamp(1rem, 4vw, 3.5rem);
     text-align:center;
     position:relative;
     overflow:hidden;
@@ -99,20 +105,18 @@
     transition:border-color .3s ease;
   }
   .hero-frame:hover{border-color:#ecdbbd}
-  .hero-logo-wrap{width:min(320px,78vw);height:210px;margin:0 auto .35rem;overflow:hidden;display:flex;align-items:center;justify-content:center}
-  .hero-logo-wrap img{
-    width:100%;
-    height:100%;
+  .hero-logo{
+    width:min(460px, 82vw);
+    height:auto;
     object-fit:contain;
-    transform:scale(1.55);
-    filter:url(#beige-sharp) contrast(1.3) brightness(1.12);
-    image-rendering:-webkit-optimize-contrast;
+    margin:0 auto .6rem;
+    display:block;
   }
-  .hero-frame h1{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:400;margin-bottom:.25rem;line-height:1.15}
-  .motto{font-size:clamp(1.2rem,2.3vw,1.85rem);margin-bottom:1.1rem;letter-spacing:.04em}
-  .hero-frame .divider{margin:0 auto 1.35rem;max-width:520px}
-  .dates{font-size:clamp(1.05rem,2.2vw,1.65rem);letter-spacing:.22em;margin-bottom:.85rem}
-  .venue{font-size:clamp(.82rem,1.4vw,1.05rem);letter-spacing:.42em;text-transform:uppercase}
+  .hero-frame h1{font-size:clamp(1.95rem,4.5vw,3.45rem);font-weight:400;margin-bottom:.25rem;line-height:1.15}
+  .motto{font-size:clamp(1.15rem,2.3vw,1.85rem);margin-bottom:1.1rem;letter-spacing:.04em}
+  .hero-frame .divider{margin:0 auto 1.35rem;max-width:min(540px, 90%)}
+  .dates{font-size:clamp(1rem,2.2vw,1.65rem);letter-spacing:clamp(.08em, .35vw, .24em);margin-bottom:.85rem}
+  .venue{font-size:clamp(.78rem,1.4vw,1.05rem);letter-spacing:clamp(.14em, .6vw, .48em);text-transform:uppercase}
 
   /* Registrations */
   .reg-heading{text-align:center;font-size:clamp(1.85rem,3.2vw,2.55rem);font-weight:400;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2rem}
@@ -143,8 +147,8 @@
     display:inline-block;
     width:100%;
     max-width:300px;
-    background:rgba(56,14,28,.75);
-    border:1px solid rgba(236,219,189,.55);
+    background:rgba(102,18,30,.82);
+    border:1px solid rgba(236,219,189,.65);
     border-radius:3px;
     color:#ecdbbd;
     text-decoration:none;
@@ -155,6 +159,16 @@
     text-transform:uppercase;
     padding:.78rem 1rem;
     transition:background .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease, transform .12s ease;
+  }
+  .reg-btn:hover{
+    background:#7d1626;
+    border-color:#ecdbbd;
+    color:#fff4df;
+    box-shadow:0 0 18px rgba(155,24,43,.45);
+  }
+  .reg-btn:active{
+    transform:scale(.96);
+    background:#540d18;
   }
 
   .diamond-rule{display:flex;align-items:center;justify-content:center;max-width:1120px;margin:0 auto 2.4rem}
@@ -180,15 +194,15 @@
   .gallery-slot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
   .gallery-slot:hover img{transform:scale(1.03)}
 
-  /* Committees - Uniform Beige & Balanced PNA */
+  /* Committees - Uniform Beige, Bright PNA & All-Caps Captions */
   .committees-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6rem 1.8rem;text-align:center;max-width:1060px;margin:0 auto}
   .committee-item{padding:.5rem;border-radius:12px;transition:background .25s ease}
   .committee-item:hover{background:rgba(255,255,255,.04)}
   .committee-icon-wrap{width:142px;height:142px;margin:0 auto .55rem;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:filter .25s ease}
   .committee-item:hover .committee-icon-wrap{filter:drop-shadow(0 0 10px rgba(236,219,189,.32))}
   .committee-icon-wrap img{width:100%;height:100%;object-fit:contain;filter:url(#beige-uniform)}
-  .committee-icon-wrap.pna-wrap img{transform:scale(1.15);filter:url(#beige-uniform)}
-  .committee-item h4{font-size:clamp(1.1rem,1.5vw,1.35rem);font-weight:400;letter-spacing:.02em}
+  .committee-icon-wrap.pna-wrap img{transform:scale(1.22);filter:url(#beige-pna) brightness(1.35) contrast(1.2)}
+  .committee-item h4{font-size:clamp(1.05rem,1.4vw,1.25rem);font-weight:400;text-transform:uppercase;letter-spacing:.06em}
 
   /* President's Note */
   .note-frame{
@@ -215,17 +229,16 @@
   }
   @media(max-width:600px){
     header{padding:.55rem 4%}
-    .brand{font-size:1.45rem;gap:.5rem}
-    .brand-logo-wrap{height:46px;width:60px}
+    .brand{font-size:1.45rem;gap:.6rem}
+    .brand-logo{height:54px}
     .nav-btn{font-size:.98rem;padding:.38rem 1.15rem}
     section{padding:2.8rem 4%}
+    .hero-section{padding:1rem .85rem 2rem}
     .hero-frame{padding:2rem 1rem 2.5rem}
-    .hero-logo-wrap{width:min(240px,70vw);height:165px}
-    .dates{letter-spacing:.12em}
-    .venue{letter-spacing:.16em}
+    .hero-logo{width:min(320px,78vw)}
     .committees-grid{grid-template-columns:repeat(2,1fr);gap:1.6rem .75rem}
     .committee-icon-wrap{width:105px;height:105px}
-    .committee-item h4{font-size:1.05rem}
+    .committee-item h4{font-size:1rem}
     .gallery-grid{grid-template-columns:1fr}
     .gallery-slot,.gallery-slot.wide{height:230px}
     .note-frame{padding:2rem 1.15rem}
@@ -236,15 +249,7 @@
 
 <svg width="0" height="0" style="position:absolute">
   <defs>
-    <!-- Sharper beige filter for pmun.png -->
-    <filter id="beige-sharp" color-interpolation-filters="sRGB">
-      <feColorMatrix type="matrix" values="
-        0 0 0 0 0.925
-        0 0 0 0 0.859
-        0 0 0 0 0.741
-       -1.65 -1.65 -1.65 4.95 0" />
-    </filter>
-    <!-- Uniform #ecdbbd beige filter for all committee emblems regardless of original color -->
+    <!-- Uniform #ecdbbd beige filter for committee emblems -->
     <filter id="beige-uniform" color-interpolation-filters="sRGB">
       <feColorMatrix type="matrix" values="
         0 0 0 0 0.925
@@ -252,12 +257,20 @@
         0 0 0 0 0.741
        -1.5 -1.5 -1.5 4.5 0" />
     </filter>
+    <!-- Extra-bright beige filter for PNA -->
+    <filter id="beige-pna" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.96
+        0 0 0 0 0.90
+        0 0 0 0 0.80
+       -2.2 -2.2 -2.2 6.8 0" />
+    </filter>
   </defs>
 </svg>
 
 <header>
   <a href="#" class="brand">
-    <span class="brand-logo-wrap"><img src="pmun.png" alt="PMUN"></span>
+    <img class="brand-logo" src="pmun.png" alt="PMUN">
     <span>PMUN VI</span>
   </a>
   <a href="#registrations" class="nav-btn">Register</a>
@@ -265,7 +278,7 @@
 
 <section class="hero-section">
   <div class="hero-frame">
-    <div class="hero-logo-wrap"><img src="pmun.png" alt="PMUN VI"></div>
+    <img class="hero-logo" src="pmun.png" alt="PMUN VI">
     <h1>Potohar Model United Nations VI</h1>
     <p class="motto">Sic . Magna . Manent</p>
     <div class="divider"><span>&#10022;</span></div>
@@ -372,10 +385,10 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
     </div>
     <div class="note-body">
-      <p>Hello delegates, your president for Pmun 27 this side</p>
-      <p>Unlike people who dodge committee sessions, I genuinely live for the floor (my friends beg me to come out once) Give me a heated agenda and a controversial country, and its done. Though ofc after the sessions you'll find me right next to the stage.</p>
-      <p>Here's the thing I want every single one of you to know before you step through those gates: once you enter a MUN, you enter a completely different world. It's a world that calls for all night efforts and gives u lifetime friendships;a world that, once it pulls you in, you genuinely may not want to leave. And my goal for this PMUN is exactly that,to make it a conference that pulls you into that exact magic so you can walk away with stories you won't stop talking about.<br>We're here to make PMUN the undisputed best in the Twin Cities;especially this edition.</p>
-      <p>So bring on your engery and trust me we are more than ready for it.<br>Good luck!</p>
+      <p>Hello delegates, your president for PMUN '27 this side.</p>
+      <p>Unlike people who dodge committee sessions, I genuinely live for the floor (my friends beg me to come out once). Give me a heated agenda and a controversial country, and it's done. Though of course after the sessions you'll find me right next to the stage.</p>
+      <p>Here's the thing I want every single one of you to know before you step through those gates: once you enter a MUN, you enter a completely different world. It's a world that calls for all-night efforts and gives you lifetime friendships; a world that, once it pulls you in, you genuinely may not want to leave. And my goal for this PMUN is exactly that, to make it a conference that pulls you into that exact magic so you can walk away with stories you won't stop talking about.<br>We're here to make PMUN the undisputed best in the Twin Cities; especially this edition.</p>
+      <p>So bring on your energy and trust me we are more than ready for it.<br>Good luck!</p>
       <div class="note-signoff">
         Aman Shahzad<br>
         President<br>
