@@ -74,7 +74,7 @@
   .divider::before,.divider::after{content:"";flex:1;height:1px;background:#ecdbbd;opacity:.7}
   .divider span{font-size:1rem;line-height:1}
 
-  /* Four-Point Star Rule (Committees & President's Note) */
+  /* Four-Point Star Rule (Committees) */
   .star-heading{text-align:center;font-size:clamp(1.9rem,3.4vw,2.65rem);font-weight:400;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.55rem}
   .star-rule{display:flex;align-items:center;justify-content:center;max-width:740px;margin:0 auto 2.6rem}
   .star-rule::before,.star-rule::after{content:"";flex:1;height:1px;background:rgba(236,219,189,.55)}
@@ -91,7 +91,7 @@
   .fade-section{opacity:0;transition:opacity .8s ease}
   .fade-section.is-visible{opacity:1}
 
-  /* Hero - Wide Page-Spanning Golden Border with Padding */
+  /* Hero - Wide Page-Spanning Golden Border with Bigger Main Logo */
   .hero-frame{
     width:100%;
     max-width:1680px;
@@ -106,7 +106,7 @@
   }
   .hero-frame:hover{border-color:#ecdbbd}
   .hero-logo{
-    width:min(460px, 82vw);
+    width:min(620px, 92vw);
     height:auto;
     object-fit:contain;
     margin:0 auto .6rem;
@@ -132,7 +132,7 @@
     flex-direction:column;
     justify-content:space-between;
     align-items:center;
-    min-height:330px;
+    min-height:345px;
     transition:border-color .25s ease, background .25s ease, box-shadow .25s ease;
   }
   .reg-card:hover{
@@ -143,6 +143,8 @@
   .reg-card h3{font-size:clamp(1.45rem,2.1vw,1.85rem);font-weight:400;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;margin-bottom:.3rem}
   .reg-sub{font-family:'DM Sans',Arial,sans-serif;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
   .reg-price{font-size:clamp(2.1rem,3.3vw,3.1rem);font-weight:400;letter-spacing:.04em;line-height:1.15;margin:1.5rem 0}
+  .reg-price-dual{display:flex;flex-direction:column;gap:.45rem;margin:1.2rem 0}
+  .reg-price-dual span{display:block;font-size:clamp(1.35rem,2vw,1.75rem);font-weight:400;letter-spacing:.04em;line-height:1.25}
   .reg-btn{
     display:inline-block;
     width:100%;
@@ -192,18 +194,6 @@
   .committee-item.pna-item .committee-icon-wrap img{transform:scale(1.22);filter:url(#beige-uniform)}
   .committee-item h4{font-size:clamp(1.05rem,1.4vw,1.25rem);font-weight:400;text-transform:uppercase;letter-spacing:.06em}
 
-  /* President's Note */
-  .note-frame{
-    border:1px solid rgba(236,219,189,.45);
-    padding:3.2rem 2.5rem;
-    text-align:center;
-    transition:border-color .3s ease;
-  }
-  .note-frame:hover{border-color:rgba(236,219,189,.75)}
-  .note-body{max-width:920px;margin:0 auto;font-size:clamp(1.12rem,1.85vw,1.42rem);line-height:1.58;font-weight:400}
-  .note-body p{margin-bottom:1.25rem}
-  .note-signoff{margin-top:2rem;font-size:clamp(1.15rem,1.8vw,1.4rem);line-height:1.45}
-
   footer{text-align:center;padding:1.8rem 5%;border-top:1px solid rgba(236,219,189,.2);font-family:'DM Sans',Arial,sans-serif;font-size:.82rem;opacity:.85}
 
   /* Tablet & Mobile Responsive */
@@ -220,14 +210,13 @@
     section{padding:2.8rem 4%}
     .hero-section{padding:1rem .85rem 2rem}
     .hero-frame{padding:2rem .75rem 2.5rem}
-    .hero-logo{width:min(320px,78vw)}
+    .hero-logo{width:min(400px,86vw)}
     .dates{font-size:clamp(.68rem,3.3vw,.95rem);letter-spacing:.03em}
     .committees-grid{grid-template-columns:repeat(2,1fr);gap:1.6rem .75rem}
     .committee-icon-wrap{width:105px;height:105px}
     .committee-item h4{font-size:1rem}
     .gallery-grid{grid-template-columns:1fr}
     .gallery-slot,.gallery-slot.wide{height:230px}
-    .note-frame{padding:2rem 1.15rem}
   }
 </style>
 </head>
@@ -286,7 +275,10 @@
         <h3>DELEGATION</h3>
         <p class="reg-sub">INSTITUTIONAL &amp; TEAM</p>
       </div>
-      <div class="reg-price">PKR 5,000</div>
+      <div class="reg-price-dual">
+        <span>DELEGATION: PKR 5,000</span>
+        <span>DELEGATE: PKR 4,500</span>
+      </div>
       <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6wdZ_wZrCVDvYSoVafSd_JecAvzqluP2RiqT7qZUVjej3aQ/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="reg-btn">REGISTER A DELEGATION</a>
     </div>
 
@@ -300,7 +292,7 @@
     </div>
   </div>
 
-  <p class="reg-footnote">EARLY BIRD DEADLINE: DECEMBER 25TH, 2026 &#10022; OBSERVER PASSES ARE LIMITED &#10022; DELEGATIONS ALLOCATED FIRST COME, FIRST SERVED</p>
+  <p class="reg-footnote">FINAL DEADLINE: JANUARY 5TH, 2027 &#10022; OBSERVER PASSES ARE LIMITED &#10022; DELEGATIONS ALLOCATED FIRST COME, FIRST SERVED</p>
 </section>
 
 <section id="about" class="fade-section">
@@ -328,26 +320,6 @@
     <div class="committee-item pna-item"><div class="committee-icon-wrap"><img src="pna.png" alt="PNA"></div><h4>PNA</h4></div>
     <div class="committee-item"><div class="committee-icon-wrap"><img src="icac.png" alt="ICAC"></div><h4>ICAC</h4></div>
     <div class="committee-item"><div class="committee-icon-wrap"><img src="sochum.png" alt="SOCHUM"></div><h4>SOCHUM (Junior)</h4></div>
-  </div>
-</section>
-
-<section id="presidents-note" class="fade-section">
-  <div class="note-frame">
-    <h2 class="star-heading">PRESIDENT'S NOTE</h2>
-    <div class="star-rule">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
-    </div>
-    <div class="note-body">
-      <p>Hello delegates, your president for PMUN '27 this side.</p>
-      <p>Unlike people who dodge committee sessions, I genuinely live for the floor (my friends beg me to come out once). Give me a heated agenda and a controversial country, and it's done. Though of course after the sessions you'll find me right next to the stage.</p>
-      <p>Here's the thing I want every single one of you to know before you step through those gates: once you enter a MUN, you enter a completely different world. It's a world that calls for all-night efforts and gives you lifetime friendships; a world that, once it pulls you in, you genuinely may not want to leave. And my goal for this PMUN is exactly that, to make it a conference that pulls you into that exact magic so you can walk away with stories you won't stop talking about.<br>We're here to make PMUN the undisputed best in the Twin Cities; especially this edition.</p>
-      <p>So bring on your energy and trust me we are more than ready for it.<br>Good luck!</p>
-      <div class="note-signoff">
-        Aman Shahzad<br>
-        President<br>
-        PMUN '27
-      </div>
-    </div>
   </div>
 </section>
 
