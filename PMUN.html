@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMUN VI — Potohar Model United Nations '27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+  body{background:#491627 url('bg.png') center top/cover fixed no-repeat;color:#ecdbbd;font-family:'The Seasons','Cormorant Garamond',Georgia,serif;line-height:1.6;overflow-x:hidden}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:100;background:rgba(56,14,28,.96);border-bottom:1px solid rgba(236,219,189,.2);padding:.65rem 5%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem}
+  .brand{display:flex;align-items:center;gap:.75rem;font-size:1.95rem;font-weight:400;letter-spacing:.06em;text-decoration:none;color:#ecdbbd;justify-self:start}
+  .brand-logo-wrap{height:54px;aspect-ratio:4/3;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .brand-logo-wrap img{width:100%;height:100%;object-fit:contain;transform:scale(1.85);filter:url(#beige-ultra)}
+  nav{display:flex;gap:3rem;align-items:center;justify-content:center}
+  nav a{color:#ecdbbd;text-decoration:none;font-size:1.45rem;letter-spacing:.03em;transition:opacity .2s}
+  nav a:hover{opacity:.75}
+  .nav-btn{justify-self:end;color:#ecdbbd;text-decoration:none;font-size:1.25rem;border:1.5px solid #ecdbbd;padding:.45rem 1.9rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:rgba(45,10,22,.65);transition:all .2s;white-space:nowrap}
+  .nav-btn:hover,.reg-btn:hover{background:#ecdbbd;color:#491627}
+
+  /* Sections & Dividers */
+  section{padding:3.8rem 5%;max-width:1240px;margin:0 auto}
+  .section-title{text-align:center;font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:700;margin-bottom:.6rem}
+  .divider{display:flex;align-items:center;justify-content:center;gap:.8rem;max-width:580px;margin:0 auto 2.5rem}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:#ecdbbd;opacity:.7}
+  .divider span{font-size:1rem;line-height:1}
+
+  /* Hero - Undistorted Proportional Logo */
+  .hero-section{padding-top:2rem;padding-bottom:3rem}
+  .hero-frame{border:1px solid rgba(236,219,189,.7);padding:2.8rem 1.5rem 3.4rem;text-align:center;position:relative;overflow:hidden}
+  .hero-logo-wrap{width:min(300px,72vw);aspect-ratio:4/3;margin:0 auto .4rem;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .hero-logo-wrap img{width:100%;height:100%;object-fit:contain;transform:scale(1.65);filter:url(#beige-ultra)}
+  .hero-frame h1{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:400;margin-bottom:.25rem;line-height:1.15}
+  .motto{font-size:clamp(1.2rem,2.3vw,1.85rem);margin-bottom:1.1rem;letter-spacing:.04em}
+  .hero-frame .divider{margin:0 auto 1.35rem;max-width:520px}
+  .dates{font-size:clamp(1.05rem,2.2vw,1.65rem);letter-spacing:.22em;margin-bottom:.85rem}
+  .venue{font-size:clamp(.82rem,1.4vw,1.05rem);letter-spacing:.42em;text-transform:uppercase}
+
+  /* Registrations */
+  .reg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2rem;margin-bottom:1.4rem}
+  .reg-card{background:rgba(255,255,255,.07);border:1px solid rgba(236,219,189,.65);padding:2.2rem 1.5rem 1.8rem;text-align:center;display:flex;flex-direction:column;justify-content:space-between;min-height:420px}
+  .reg-card h3{font-size:clamp(1.75rem,2.5vw,2.05rem);font-weight:400;line-height:1.12;margin-bottom:.35rem}
+  .reg-sub{font-size:1.18rem;opacity:.92}
+  .reg-price{font-size:clamp(1.95rem,2.8vw,2.25rem);font-weight:400;line-height:1.25;margin:1rem 0}
+  .reg-price span{display:block;font-size:clamp(1.45rem,2.1vw,1.65rem);line-height:1.25}
+  .reg-price span+span{margin-top:.45rem}
+  .reg-btn{display:block;width:100%;background:#491627;border:1px solid #ecdbbd;color:#ecdbbd;text-decoration:none;font-size:1.45rem;font-weight:700;line-height:1.18;padding:.9rem;transition:all .2s}
+  .reg-footnote{text-align:center;font-family:'DM Sans',Arial,sans-serif;font-size:.78rem;letter-spacing:.06em;opacity:.95;margin-top:1.2rem;line-height:1.6}
+
+  /* About */
+  .about-text{max-width:1040px;margin:0 auto 2.4rem;text-align:center;font-size:clamp(1.08rem,1.8vw,1.38rem);line-height:1.6}
+  .gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+  .gallery-slot{border:2px solid #ecdbbd;border-radius:14px;overflow:hidden;height:310px}
+  .gallery-slot.wide{grid-column:1/-1;height:360px}
+  .gallery-slot img{width:100%;height:100%;object-fit:cover;display:block}
+
+  /* Committees */
+  .committees-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6rem 1.5rem;text-align:center}
+  .committee-item{padding:.5rem}
+  .committee-icon-wrap{width:130px;height:130px;margin:0 auto .75rem;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .committee-icon-wrap img{width:100%;height:100%;object-fit:contain;filter:url(#beige-filter)}
+  .committee-icon-wrap.pna-wrap img{transform:scale(2.65);filter:url(#beige-ultra)}
+  .committee-item h4{font-size:1.25rem;font-weight:700}
+
+  /* Executive Council */
+  .council-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+  .council-col{padding:.5rem 1.8rem;text-align:center;font-size:.96rem;line-height:1.5;display:flex;flex-direction:column;justify-content:space-between}
+  .council-col:not(:last-child){border-right:1px solid rgba(236,219,189,.65)}
+  .council-col p{margin-bottom:.85rem}
+  .council-signoff{margin-top:1rem}
+
+  footer{text-align:center;padding:1.8rem 5%;border-top:1px solid rgba(236,219,189,.2);font-family:'DM Sans',Arial,sans-serif;font-size:.82rem;opacity:.85}
+
+  /* Tablet & Mobile Responsive */
+  @media(max-width:960px){
+    header{grid-template-columns:1fr;justify-items:center;text-align:center;gap:.65rem;padding:.75rem 4%}
+    .brand,.nav-btn{justify-self:center}
+    nav{gap:1.5rem}
+    nav a{font-size:1.2rem}
+    .nav-btn{font-size:1.05rem;padding:.35rem 1.4rem}
+    .reg-grid,.council-grid{grid-template-columns:1fr;gap:1.75rem}
+    .reg-card{min-height:auto;padding:1.8rem 1.3rem}
+    .council-col{padding:.5rem .5rem}
+    .council-col:not(:last-child){border-right:none;border-bottom:1px solid rgba(236,219,189,.55);padding-bottom:2rem}
+    .committees-grid{grid-template-columns:repeat(2,1fr);gap:2rem 1rem}
+  }
+  @media(max-width:600px){
+    section{padding:2.8rem 4%}
+    .hero-frame{padding:2rem 1rem 2.5rem}
+    .hero-logo-wrap{width:min(230px,68vw)}
+    .dates{letter-spacing:.12em}
+    .venue{letter-spacing:.16em}
+    .committees-grid{grid-template-columns:repeat(2,1fr);gap:1.6rem .75rem}
+    .committee-icon-wrap{width:100px;height:100px}
+    .committee-item h4{font-size:1.1rem}
+    .gallery-grid{grid-template-columns:1fr}
+    .gallery-slot,.gallery-slot.wide{height:230px}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="beige-filter" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.925
+        0 0 0 0 0.859
+        0 0 0 0 0.741
+       -0.4 -0.4 -0.4 1.15 0" />
+    </filter>
+    <filter id="beige-ultra" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.925
+        0 0 0 0 0.859
+        0 0 0 0 0.741
+       -4.5 -4.5 -4.5 13.4 0" />
+    </filter>
+  </defs>
+</svg>
+
+<header>
+  <a href="#" class="brand">
+    <span class="brand-logo-wrap"><img src="pmun.png" alt="PMUN"></span>
+    <span>PMUN VI</span>
+  </a>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#committees">Committees</a>
+    <a href="#secretariat">Secretariat</a>
+  </nav>
+  <a href="#registrations" class="nav-btn">Register</a>
+</header>
+
+<section class="hero-section">
+  <div class="hero-frame">
+    <div class="hero-logo-wrap"><img src="pmun.png" alt="PMUN VI"></div>
+    <h1>Potohar Model United Nations VI</h1>
+    <p class="motto">Sic . Magna . Manent</p>
+    <div class="divider"><span>&#10022;</span></div>
+    <div class="dates">J A N U A R Y &nbsp; 1 5 | 1 6 | 1 7<sup>TH</sup>, &nbsp; 2 0 2 7</div>
+    <div class="venue">BCP POTOHAR CAMPUS, ISLAMABAD</div>
+  </div>
+</section>
+
+<section id="registrations">
+  <h2 class="section-title">Registrations</h2>
+  <div class="reg-grid">
+    <div class="reg-card">
+      <div>
+        <h3>PRIVATE<br>DELEGATION</h3>
+        <p class="reg-sub">Individual Entry</p>
+      </div>
+      <div class="reg-price">PKR 4,500</div>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfezzZO2ApiZQcZ4sKSFeMtn241mvVl6DMwme162IVebQhroA/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="reg-btn">REGISTER<br>HERE</a>
+    </div>
+    <div class="reg-card">
+      <div>
+        <h3>DELEGATION</h3>
+        <p class="reg-sub">Institutional &amp; Team</p>
+      </div>
+      <div class="reg-price">
+        <span>Delegation:<br>PKR 5,000</span>
+        <span>Delegate:<br>PKR 4,500</span>
+      </div>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfezzZO2ApiZQcZ4sKSFeMtn241mvVl6DMwme162IVebQhroA/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="reg-btn">REGISTER<br>HERE</a>
+    </div>
+    <div class="reg-card">
+      <div>
+        <h3>OBSERVER</h3>
+        <p class="reg-sub">Limited Passes<br>Available</p>
+      </div>
+      <div class="reg-price">PKR 5,000</div>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfezzZO2ApiZQcZ4sKSFeMtn241mvVl6DMwme162IVebQhroA/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="reg-btn">REGISTER<br>HERE</a>
+    </div>
+  </div>
+  <p class="reg-footnote">FINAL DEADLINE: JANUARY 5TH, 2027 &#10022; OBSERVER PASSES ARE LIMITED &#10022; DELEGATIONS ARE 7-10 DELEGATES &#10022; ALL PRICES MENTIONED ARE PER PERSON</p>
+</section>
+
+<section id="about">
+  <h2 class="section-title">About Potohar Model United Nations</h2>
+  <p class="about-text">Founded in 2021, PMUN has grown across five editions into a flagship institution of the Twin Cities, uniting 1,500+ attendees from across Pakistan for rigorous, well-chaired debate. Beyond committee rooms, our hallmark Concert, Qawali Night, and Formal Dinner—having hosted artists like Maanu, Abdul Hannan, and Hassan Raheem—make PMUN a cultural highlight of the season. Returning for its Legacy Edition (PMUN ’27), the conference offers partners meaningful on-ground engagement alongside a digital reach of 3,000+ followers and 300,000+ views.</p>
+  <div class="gallery-grid">
+    <div class="gallery-slot wide"><img src="img1.JPG" alt="PMUN Event 1"></div>
+    <div class="gallery-slot"><img src="img2.JPG" alt="PMUN Event 2"></div>
+    <div class="gallery-slot"><img src="img3.JPG" alt="PMUN Event 3"></div>
+  </div>
+</section>
+
+<section id="committees">
+  <h2 class="section-title">Committees</h2>
+  <div class="divider"><span>&#10022;</span></div>
+  <div class="committees-grid">
+    <div class="committee-item"><div class="committee-icon-wrap"><img src="unsc.png" alt="UNSC"></div><h4>UNSC (Round Table)</h4></div>
+    <div class="committee-item"><div class="committee-icon-wrap"><img src="unhrc.png" alt="UNHRC"></div><h4>UNHRC</h4></div>
+    <div class="committee-item"><div class="committee-icon-wrap"><img src="uncsw.png" alt="UNCSW"></div><h4>UNCSW</h4></div>
+    <div class="committee-item"><div class="committee-icon-wrap"><img src="unlegal.png" alt="UN Legal"></div><h4>UN Legal</h4></div>
+    <div class="committee-item"><div class="committee-icon-wrap"><img src="disec.png" alt="DISEC"></div><h4>DISEC</h4></div>
+    <div class="committee-item"><div class="committee-icon-wrap"><img src="sepcol.png" alt="SPECPOL"></div><h4>SPECPOL</h4></div>
+    <div class="committee-item"><div class="committee-icon-wrap pna-wrap"><img src="pna.png" alt="PNA"></div><h4>PNA</h4></div>
+    <div class="committee-item"><div class="committee-icon-wrap"><img src="icac.png" alt="ICAC"></div><h4>ICAC</h4></div>
+    <div class="committee-item"><div class="committee-icon-wrap"><img src="sochum.png" alt="SOCHUM"></div><h4>SOCHUM (Junior)</h4></div>
+  </div>
+</section>
+
+<section id="secretariat">
+  <h2 class="section-title">Messages from the Executive Council</h2>
+  <div class="divider"><span>&#10022;</span></div>
+  <div class="council-grid">
+    <div class="council-col">
+      <div>
+        <p>“If I’m already overcommitted, I might as well run the whole thing.”:<br>me, signing up for another leadership role at 2 AM</p>
+        <p>Joining Beaconhouse Potohar as a new A2 student and immediately becoming President of PMUN ’27 was definitely not on my bingo card,yet here we are. Between balancing academics running on gum as some might call it,I somehow convinced everyone I have my life completely together. Spoiler: i have not</p>
+        <p>Here’s the thing I want every single one of you to know before you step through those gates: once you enter a MUN, you enter a completely different world. It’s a world of late-night bloc alliances, adrenaline-fueled speeches, friendships you didn't expect to make, and a rush you won't find anywhere else;a world that, once it pulls you in, you genuinely may not want to leave.</p>
+        <p>My goal for you at this edition is simple: I want PMUN ’27 to be the conference that pulls you into that exact magic. I want your diplomacy to be sharp, your confidence to be louder than your doubts, and for you to walk away with stories you won't stop talking about (and no, not the rigging ones). We’re here to make PMUN the undisputed best in the Twin Cities;especially this edition.</p>
+        <p>Bring your sharpest arguments, your boldest ideas, and your best energy. Trust me we are more than ready for it.</p>
+        <p>Here’s to making PMUN ’27 unforgettable.</p>
+        <p>Good luck!</p>
+      </div>
+      <div class="council-signoff">Aman Shahzad<br>President<br>PMUN ’27</div>
+    </div>
+    <div class="council-col">
+      <div>
+        <p>Dear Delegates,<br>It is with immense pride and anticipation that I welcome you to the sixth edition of Potohar Model United Nations — The Legacy Edition.</p>
+        <p>Having spent years on both sides of the committee room, my journey with Model United Nations began much like yours, as a delegate walking into a committee room, eager to prove myself yet uncertain of what lay ahead. Over the years, MUN has become an incredibly meaningful part of my life. Beyond the awards and positions, it has given me friendships I cherish, experiences that have shaped me, and the confidence to become the person I am today.</p>
+        <p>PMUN has always been a testament to what young minds can achieve when given the space to question, negotiate, and lead. This year, we aspire not only to uphold the legacy built by those before us but to redefine what that legacy can become.</p>
+        <p>To every delegate, whether this is your first conference or one of many, I encourage you to embrace uncertainty, speak with conviction, listen with intent, and never underestimate the significance of your contribution. Let your experience be measured not merely by the accolades you take home, but by the perspectives you gain, the connections you forge, and the person you become along the way.</p>
+        <p>On behalf of my entire Executive Council, I look forward to welcoming you to PMUN ’27. The legacy is no longer just ours to uphold; it is yours to shape.</p>
+        <p>May the odds be in your favour,</p>
+      </div>
+      <div class="council-signoff">Rameen Irfan<br>Secretary-General<br>Potohar Model United Nations ’27</div>
+    </div>
+    <div class="council-col">
+      <div>
+        <p>If you’re reading this, you’re either gauging how chaotic this conference will be, or you’re my mom checking if my name is spelled right. (Hi, Mom. It is.)</p>
+        <p>You might know me from that absolute bomb intro reel, trying to look mildly responsible as Head Boy, or serving as USG for Pandora—an unforgettable masterpiece that set the gold standard for flawless execution (no further questions). Now, I’m your Director General for PMUN '27.</p>
+        <p>In a world where it’s easy to stay in your own bubble, creating a space where people actually connect and build real friendships matters. When you look for the good in others, it’s amazing what you can pull off together. Bring your best energy—we’re making this weekend one to remember.</p>
+      </div>
+      <div class="council-signoff">Yousuf Jawwad<br>Director General, PMUN '27</div>
+    </div>
+  </div>
+</section>
+
+<footer>Potohar Model United Nations VI &bull; January 15–17, 2027 &bull; BCP Potohar Campus, Islamabad</footer>
+
+</body>
+</html>
