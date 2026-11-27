@@ -16,7 +16,7 @@
     to { opacity: 1; }
   }
 
-  /* Translucent Minimal Header (Logo + PMUN VI + Register only) */
+  /* Translucent Minimal Header */
   header{
     position:sticky;
     top:0;
@@ -74,7 +74,7 @@
   .divider::before,.divider::after{content:"";flex:1;height:1px;background:#ecdbbd;opacity:.7}
   .divider span{font-size:1rem;line-height:1}
 
-  /* Four-Point Star Rule (Committees & President's Note) */
+  /* Four-Point Star Rule */
   .star-heading{text-align:center;font-size:clamp(1.9rem,3.4vw,2.65rem);font-weight:400;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.55rem}
   .star-rule{display:flex;align-items:center;justify-content:center;max-width:740px;margin:0 auto 2.6rem}
   .star-rule::before,.star-rule::after{content:"";flex:1;height:1px;background:rgba(236,219,189,.55)}
@@ -91,7 +91,7 @@
   .fade-section{opacity:0;transition:opacity .8s ease}
   .fade-section.is-visible{opacity:1}
 
-  /* Hero - Wide Page-Spanning Golden Border with Bigger Main Logo */
+  /* Hero */
   .hero-frame{
     width:100%;
     max-width:1680px;
@@ -184,7 +184,7 @@
   .gallery-slot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
   .gallery-slot:hover img{transform:scale(1.03)}
 
-  /* Committees - Solid #ecdbbd Beige Across All 9 Logos */
+  /* Committees */
   .committees-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6rem 1.8rem;text-align:center;max-width:1060px;margin:0 auto}
   .committee-item{padding:.5rem;border-radius:12px;transition:background .25s ease}
   .committee-item:hover{background:rgba(255,255,255,.04)}
@@ -237,7 +237,6 @@
 
 <svg width="0" height="0" style="position:absolute">
   <defs>
-    <!-- Uniform #ecdbbd beige + strong alpha clamp so semi-transparent pixels in PNA lock to solid #ecdbbd -->
     <filter id="beige-uniform" color-interpolation-filters="sRGB">
       <feColorMatrix type="matrix" values="
         0 0 0 0 0.925
