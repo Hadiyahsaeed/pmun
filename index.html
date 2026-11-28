@@ -205,17 +205,127 @@
   .gallery-slot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
   .gallery-slot:hover img{transform:scale(1.03)}
 
-  /* Committees - Solid #ecdbbd Beige Across All 10 Logos */
+  /* Committees - Solid #ecdbbd Beige Across All 10 Logos + Expandable Agenda Cards */
   .committees-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6rem 1.8rem;text-align:center;max-width:1060px;margin:0 auto}
-  .committee-item{padding:.5rem;border-radius:12px;transition:background .25s ease}
-  .committee-item:hover{background:rgba(255,255,255,.04)}
+  .committee-item{
+    padding:.75rem .65rem;
+    border-radius:12px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:background .25s ease, border-color .25s ease, box-shadow .25s ease;
+    outline:none;
+  }
+  .committee-item:hover,.committee-item:focus-visible{
+    background:rgba(255,255,255,.05);
+    border-color:rgba(236,219,189,.35);
+  }
+  .committee-item.is-open{
+    background:rgba(45,10,22,.62);
+    border-color:rgba(236,219,189,.78);
+    box-shadow:0 8px 26px rgba(0,0,0,.35);
+  }
   .committee-item.center-last{grid-column:2}
   .committee-icon-wrap{width:142px;height:142px;margin:0 auto .55rem;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:filter .25s ease}
-  .committee-item:hover .committee-icon-wrap{filter:drop-shadow(0 0 10px rgba(236,219,189,.32))}
+  .committee-item:hover .committee-icon-wrap,.committee-item.is-open .committee-icon-wrap{filter:drop-shadow(0 0 10px rgba(236,219,189,.32))}
   .committee-icon-wrap img{width:100%;height:100%;object-fit:contain;filter:url(#beige-uniform)}
   .committee-item.pna-item .committee-icon-wrap img{transform:scale(1.22);filter:url(#beige-uniform)}
   .committee-item.dday-item .committee-icon-wrap img{filter:url(#beige-solid-fill)}
   .committee-item h4{font-size:clamp(1.05rem,1.4vw,1.25rem);font-weight:400;text-transform:uppercase;letter-spacing:.06em}
+  .committee-hint{
+    font-family:'DM Sans',Arial,sans-serif;
+    font-size:.66rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    opacity:.72;
+    margin-top:.25rem;
+  }
+
+  .committee-agenda-card{
+    display:none;
+    margin-top:.9rem;
+    padding:1rem .95rem;
+    border-top:1px solid rgba(236,219,189,.35);
+    border-radius:8px;
+    background:rgba(255,255,255,.03);
+    text-align:left;
+    animation:pageFadeIn .28s ease;
+  }
+  .committee-item.is-open .committee-agenda-card{display:block}
+  .agenda-badge{
+    display:inline-block;
+    font-family:'DM Sans',Arial,sans-serif;
+    font-size:.65rem;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:#491627;
+    background:#ecdbbd;
+    padding:.18rem .5rem;
+    border-radius:3px;
+    margin-bottom:.55rem;
+  }
+  .committee-agenda-card p,.committee-agenda-card li{
+    font-family:'DM Sans',Arial,sans-serif;
+    font-size:.82rem;
+    line-height:1.48;
+    color:#ecdbbd;
+    opacity:.94;
+  }
+  .committee-agenda-card p{margin-bottom:.45rem}
+  .committee-agenda-card ul{padding-left:1.05rem;margin:.25rem 0 0}
+  .committee-agenda-card li{margin-bottom:.3rem}
+
+  /* Contact Info Segment Below Committees */
+  .contact-section{
+    padding-top:1.2rem;
+    padding-bottom:2.8rem;
+  }
+  .contact-frame{
+    border:1px solid rgba(236,219,189,.45);
+    padding:2.2rem 2rem;
+    text-align:center;
+    background:rgba(255,255,255,.025);
+    transition:border-color .3s ease;
+  }
+  .contact-frame:hover{border-color:rgba(236,219,189,.75)}
+  .contact-frame .star-rule{max-width:520px;margin:0 auto 1.6rem}
+  .contact-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1.5rem;
+    max-width:920px;
+    margin:0 auto;
+  }
+  .contact-box{
+    padding:1rem 1.2rem;
+    border:1px solid rgba(236,219,189,.25);
+    border-radius:8px;
+    background:rgba(255,255,255,.02);
+  }
+  .contact-label{
+    font-family:'DM Sans',Arial,sans-serif;
+    font-size:.72rem;
+    font-weight:700;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    opacity:.8;
+    margin-bottom:.4rem;
+  }
+  .contact-value{
+    font-size:clamp(1.08rem,1.7vw,1.32rem);
+    line-height:1.45;
+    overflow-wrap:anywhere;
+  }
+  .contact-value a{
+    color:#ecdbbd;
+    text-decoration:none;
+    border-bottom:1px solid rgba(236,219,189,.5);
+    transition:color .2s ease, border-color .2s ease;
+  }
+  .contact-value a:hover{
+    color:#fff4df;
+    border-color:#fff4df;
+  }
 
   /* Executive Council Notes */
   .ec-section-banner{margin-bottom:2.2rem}
@@ -244,6 +354,7 @@
     .reg-card{min-height:auto;padding:1.8rem 1.3rem}
     .committees-grid{grid-template-columns:repeat(2,1fr);gap:2rem 1rem}
     .committee-item.center-last{grid-column:auto}
+    .contact-grid{grid-template-columns:1fr}
   }
   @media(max-width:600px){
     header{padding:.55rem 4%}
@@ -260,8 +371,10 @@
     .committees-grid{grid-template-columns:repeat(2,1fr);gap:1.5rem .75rem}
     .committee-icon-wrap{width:100px;height:100px}
     .committee-item h4{font-size:.95rem}
+    .committee-agenda-card{padding:.8rem .7rem}
     .gallery-grid{grid-template-columns:1fr;gap:1rem}
     .gallery-slot,.gallery-slot.wide{height:220px}
+    .contact-frame{padding:1.6rem 1rem}
     .note-frame{padding:1.9rem 1.1rem}
     .note-frame + .note-frame{margin-top:1.5rem}
     .note-frame .star-rule{margin:0 auto 1.4rem}
@@ -379,16 +492,140 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
   </div>
   <div class="committees-grid">
-    <div class="committee-item"><div class="committee-icon-wrap"><img src="unsc.png" alt="UNSC"></div><h4>UNSC (Round Table)</h4></div>
-    <div class="committee-item"><div class="committee-icon-wrap"><img src="unhrc.png" alt="UNHRC"></div><h4>UNHRC</h4></div>
-    <div class="committee-item"><div class="committee-icon-wrap"><img src="uncsw.png" alt="UNCSW"></div><h4>UNCSW</h4></div>
-    <div class="committee-item"><div class="committee-icon-wrap"><img src="unlegal.png" alt="UN Legal"></div><h4>UN Legal</h4></div>
-    <div class="committee-item"><div class="committee-icon-wrap"><img src="disec.png" alt="DISEC"></div><h4>DISEC</h4></div>
-    <div class="committee-item"><div class="committee-icon-wrap"><img src="sepcol.png" alt="SPECPOL"></div><h4>SPECPOL</h4></div>
-    <div class="committee-item pna-item"><div class="committee-icon-wrap"><img src="pna.png" alt="PNA"></div><h4>PNA</h4></div>
-    <div class="committee-item"><div class="committee-icon-wrap"><img src="icac.png" alt="ICAC"></div><h4>ICAC</h4></div>
-    <div class="committee-item"><div class="committee-icon-wrap"><img src="sochum.png" alt="SOCHUM"></div><h4>SOCHUM (Junior)</h4></div>
-    <div class="committee-item center-last dday-item"><div class="committee-icon-wrap"><img src="dday.png" alt="Doomsday"></div><h4>DOOMSDAY</h4></div>
+    <!-- 1. UNSC -->
+    <div class="committee-item" role="button" tabindex="0" aria-expanded="false">
+      <div class="committee-icon-wrap"><img src="unsc.png" alt="UNSC"></div>
+      <h4>UNSC (Round Table)</h4>
+      <div class="committee-hint">Click for Agenda</div>
+      <div class="committee-agenda-card">
+        <span class="agenda-badge">Round Table • 15 Countries</span>
+        <p><strong>Agenda:</strong> The Weaponisation of Outer Space and the Threat of an Orbital Arms Race</p>
+        <ul>
+          <li>Delegation only — no private delegates</li>
+          <li>P5 (China, Russia, UK, USA, France) + 10 other countries</li>
+          <li>In-depth research &amp; exact milestones</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 2. UNHRC -->
+    <div class="committee-item" role="button" tabindex="0" aria-expanded="false">
+      <div class="committee-icon-wrap"><img src="unhrc.png" alt="UNHRC"></div>
+      <h4>UNHRC</h4>
+      <div class="committee-hint">Click for Agenda</div>
+      <div class="committee-agenda-card">
+        <span class="agenda-badge">UNGA</span>
+        <p><strong>Topic Area A:</strong> Addressing Algorithmic Exploitation, Digital Manipulation, and the Commercialisation of Children's Personal Data in the Digital Age.</p>
+      </div>
+    </div>
+
+    <!-- 3. UNCSW -->
+    <div class="committee-item" role="button" tabindex="0" aria-expanded="false">
+      <div class="committee-icon-wrap"><img src="uncsw.png" alt="UNCSW"></div>
+      <h4>UNCSW</h4>
+      <div class="committee-hint">Click for Agenda</div>
+      <div class="committee-agenda-card">
+        <span class="agenda-badge">ECOSOC</span>
+        <p><strong>Agenda:</strong> Addressing Gender-Based Economic Discrimination through the Regulation of Gender-Based Price Disparities ('Pink Tax')</p>
+      </div>
+    </div>
+
+    <!-- 4. UN Legal -->
+    <div class="committee-item" role="button" tabindex="0" aria-expanded="false">
+      <div class="committee-icon-wrap"><img src="unlegal.png" alt="UN Legal"></div>
+      <h4>UN Legal</h4>
+      <div class="committee-hint">Click for Agenda</div>
+      <div class="committee-agenda-card">
+        <span class="agenda-badge">UNGA</span>
+        <p><strong>Agenda:</strong> Examining the Immunity of Heads of State in the Prosecution of International Crimes</p>
+      </div>
+    </div>
+
+    <!-- 5. DISEC -->
+    <div class="committee-item" role="button" tabindex="0" aria-expanded="false">
+      <div class="committee-icon-wrap"><img src="disec.png" alt="DISEC"></div>
+      <h4>DISEC</h4>
+      <div class="committee-hint">Click for Agenda</div>
+      <div class="committee-agenda-card">
+        <span class="agenda-badge">UNGA</span>
+        <p><strong>Agenda:</strong> Preventing State Sponsored Cyber Attacks On Critical Infrastructure and Strengthening International Norms Of Responsible State Behavior In Cyber Space</p>
+      </div>
+    </div>
+
+    <!-- 6. SPECPOL -->
+    <div class="committee-item" role="button" tabindex="0" aria-expanded="false">
+      <div class="committee-icon-wrap"><img src="sepcol.png" alt="SPECPOL"></div>
+      <h4>SPECPOL</h4>
+      <div class="committee-hint">Click for Agenda</div>
+      <div class="committee-agenda-card">
+        <span class="agenda-badge">UNGA</span>
+        <p><strong>Agenda:</strong> The Question of Political Sovereignty over Disputed Maritime Territories and Uninhabited Islands.</p>
+      </div>
+    </div>
+
+    <!-- 7. PNA -->
+    <div class="committee-item pna-item" role="button" tabindex="0" aria-expanded="false">
+      <div class="committee-icon-wrap"><img src="pna.png" alt="PNA"></div>
+      <h4>PNA</h4>
+      <div class="committee-hint">Click for Agenda</div>
+      <div class="committee-agenda-card">
+        <span class="agenda-badge">Specialised</span>
+        <p><strong>Agenda:</strong> Re-evaluating Pakistan's Prevention of Electronic Crimes Act (PECA): Balancing Digital Accountability, Freedom of Expression, and State Regulation of Online Spaces.</p>
+      </div>
+    </div>
+
+    <!-- 8. ICAC -->
+    <div class="committee-item" role="button" tabindex="0" aria-expanded="false">
+      <div class="committee-icon-wrap"><img src="icac.png" alt="ICAC"></div>
+      <h4>ICAC</h4>
+      <div class="committee-hint">Click for Agenda</div>
+      <div class="committee-agenda-card">
+        <span class="agenda-badge">Specialised</span>
+        <p><strong>Agenda:</strong> ICAC Open Agenda</p>
+      </div>
+    </div>
+
+    <!-- 9. SOCHUM -->
+    <div class="committee-item" role="button" tabindex="0" aria-expanded="false">
+      <div class="committee-icon-wrap"><img src="sochum.png" alt="SOCHUM"></div>
+      <h4>SOCHUM (Junior)</h4>
+      <div class="committee-hint">Click for Agenda</div>
+      <div class="committee-agenda-card">
+        <span class="agenda-badge">Junior Committee</span>
+        <p><strong>Agenda:</strong> Ensuring Equal Opportunities for Children with Disabilities</p>
+      </div>
+    </div>
+
+    <!-- 10. DOOMSDAY -->
+    <div class="committee-item center-last dday-item" role="button" tabindex="0" aria-expanded="false">
+      <div class="committee-icon-wrap"><img src="dday.png" alt="Doomsday"></div>
+      <h4>DOOMSDAY</h4>
+      <div class="committee-hint">Click for Agenda</div>
+      <div class="committee-agenda-card">
+        <span class="agenda-badge">Specialised • Reel</span>
+        <p><strong>Agenda:</strong> Doomsday Open Agenda (REEL)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Info Segment Below Committees -->
+<section id="contact" class="contact-section fade-section">
+  <div class="contact-frame">
+    <h2 class="star-heading">CONTACT</h2>
+    <div class="star-rule">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-box">
+        <div class="contact-label">Email</div>
+        <div class="contact-value"><a href="mailto:pmun.potohar@gmail.com">pmun.potohar@gmail.com</a></div>
+      </div>
+      <div class="contact-box">
+        <div class="contact-label">Campus Address</div>
+        <div class="contact-value">Khasra # 2846, Model Town Humak, Swan Camp, Main GT Road (N-5), Islamabad</div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -587,6 +824,26 @@
   setTimeout(() => {
     fadeTargets.forEach((el) => el.classList.add('is-visible'));
   }, 1800);
+
+  // Expandable committee agenda cards on click or keyboard activation
+  document.querySelectorAll('.committee-item').forEach((item) => {
+    const toggleAgenda = () => {
+      const isOpen = item.classList.toggle('is-open');
+      item.setAttribute('aria-expanded', String(isOpen));
+      const hint = item.querySelector('.committee-hint');
+      if (hint) {
+        hint.textContent = isOpen ? 'Click to Close' : 'Click for Agenda';
+      }
+    };
+
+    item.addEventListener('click', toggleAgenda);
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleAgenda();
+      }
+    });
+  });
 </script>
 
 </body>
