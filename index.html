@@ -91,7 +91,7 @@
   .fade-section{opacity:0;transition:opacity .8s ease}
   .fade-section.is-visible{opacity:1}
 
-  /* Hero - Aligned to Registrations & President's Note Edges */
+  /* Hero - Aligned to Registrations & Executive Council Notes Edges */
   .hero-frame{
     width:100%;
     border:1.5px solid rgba(236,219,189,.72);
@@ -182,24 +182,32 @@
   .gallery-slot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
   .gallery-slot:hover img{transform:scale(1.03)}
 
-  /* Committees */
+  /* Committees - Solid #ecdbbd Beige Across All 10 Logos */
   .committees-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6rem 1.8rem;text-align:center;max-width:1060px;margin:0 auto}
   .committee-item{padding:.5rem;border-radius:12px;transition:background .25s ease}
   .committee-item:hover{background:rgba(255,255,255,.04)}
+  .committee-item.center-last{grid-column:2}
   .committee-icon-wrap{width:142px;height:142px;margin:0 auto .55rem;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:filter .25s ease}
   .committee-item:hover .committee-icon-wrap{filter:drop-shadow(0 0 10px rgba(236,219,189,.32))}
   .committee-icon-wrap img{width:100%;height:100%;object-fit:contain;filter:url(#beige-uniform)}
   .committee-item.pna-item .committee-icon-wrap img{transform:scale(1.22);filter:url(#beige-uniform)}
+  .committee-item.dday-item .committee-icon-wrap img{filter:url(#beige-solid-fill)}
   .committee-item h4{font-size:clamp(1.05rem,1.4vw,1.25rem);font-weight:400;text-transform:uppercase;letter-spacing:.06em}
 
-  /* President's Note */
+  /* Executive Council Notes */
+  .ec-section-banner{margin-bottom:2.2rem}
   .note-frame{
     border:1px solid rgba(236,219,189,.45);
     padding:3.2rem 2.5rem;
     text-align:center;
     transition:border-color .3s ease;
   }
+  .note-frame + .note-frame{
+    margin-top:2.4rem;
+  }
   .note-frame:hover{border-color:rgba(236,219,189,.75)}
+  .note-subheading{font-size:clamp(1.45rem,2.4vw,1.95rem);font-weight:400;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
+  .note-frame .star-rule{max-width:520px;margin:0 auto 2rem}
   .note-body{max-width:920px;margin:0 auto;font-size:clamp(1.12rem,1.85vw,1.42rem);line-height:1.58;font-weight:400}
   .note-body p{margin-bottom:1.25rem}
   .note-signoff{margin-top:2rem;font-size:clamp(1.15rem,1.8vw,1.4rem);line-height:1.45}
@@ -211,6 +219,7 @@
     .reg-grid{grid-template-columns:1fr;gap:1.5rem}
     .reg-card{min-height:auto;padding:1.8rem 1.3rem}
     .committees-grid{grid-template-columns:repeat(2,1fr);gap:2rem 1rem}
+    .committee-item.center-last{grid-column:auto}
   }
   @media(max-width:600px){
     header{padding:.55rem 4%}
@@ -228,6 +237,7 @@
     .gallery-grid{grid-template-columns:1fr}
     .gallery-slot,.gallery-slot.wide{height:230px}
     .note-frame{padding:2rem 1.15rem}
+    .note-frame + .note-frame{margin-top:1.8rem}
   }
 </style>
 </head>
@@ -235,6 +245,7 @@
 
 <svg width="0" height="0" style="position:absolute">
   <defs>
+    <!-- Uniform #ecdbbd beige + strong alpha clamp so semi-transparent pixels lock to solid #ecdbbd -->
     <filter id="beige-uniform" color-interpolation-filters="sRGB">
       <feColorMatrix type="matrix" values="
         0 0 0 0 0.925
@@ -243,6 +254,17 @@
        -2.8 -2.8 -2.8 8.4 0" />
       <feComponentTransfer>
         <feFuncA type="gamma" amplitude="1" exponent="0.12" offset="0" />
+      </feComponentTransfer>
+    </filter>
+    <!-- Solid filled #ecdbbd silhouette filter for dday.png -->
+    <filter id="beige-solid-fill" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.925
+        0 0 0 0 0.859
+        0 0 0 0 0.741
+        0 0 0 12 0" />
+      <feComponentTransfer>
+        <feFuncA type="discrete" tableValues="0 1" />
       </feComponentTransfer>
     </filter>
   </defs>
@@ -330,12 +352,21 @@
     <div class="committee-item pna-item"><div class="committee-icon-wrap"><img src="pna.png" alt="PNA"></div><h4>PNA</h4></div>
     <div class="committee-item"><div class="committee-icon-wrap"><img src="icac.png" alt="ICAC"></div><h4>ICAC</h4></div>
     <div class="committee-item"><div class="committee-icon-wrap"><img src="sochum.png" alt="SOCHUM"></div><h4>SOCHUM (Junior)</h4></div>
+    <div class="committee-item center-last dday-item"><div class="committee-icon-wrap"><img src="dday.png" alt="Doomsday"></div><h4>DOOMSDAY</h4></div>
   </div>
 </section>
 
 <section id="presidents-note" class="fade-section">
+  <div class="ec-section-banner">
+    <h2 class="star-heading">MESSAGES FROM THE EXECUTIVE COUNCIL</h2>
+    <div class="star-rule">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
+    </div>
+  </div>
+
+  <!-- 1. President -->
   <div class="note-frame">
-    <h2 class="star-heading">PRESIDENT'S NOTE</h2>
+    <h3 class="note-subheading">PRESIDENT'S NOTE</h3>
     <div class="star-rule">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
     </div>
@@ -346,8 +377,157 @@
       <p>So bring on your energy and trust me we are more than ready for it.<br>Good luck!</p>
       <div class="note-signoff">
         Aman Shahzad<br>
-        President<br>
-        PMUN '27
+        President, PMUN'27
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Secretary General -->
+  <div class="note-frame">
+    <h3 class="note-subheading">SECRETARY-GENERAL'S NOTE</h3>
+    <div class="star-rule">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
+    </div>
+    <div class="note-body">
+      <p>It is with immense pride that I welcome you to the sixth edition of Potohar Model United Nations — The Legacy Edition.<br>
+      My journey with MUN began much like yours, as a delegate eager to prove myself yet uncertain of what lay ahead. Beyond the awards and positions, MUN has given me friendships I cherish, experiences that have shaped me, and the confidence to become who I am today.<br>
+      This year, we aspire not only to uphold our legacy but to redefine what it can become.</p>
+      <p>To every delegate, I encourage you to embrace uncertainty, speak with conviction, and listen with intent. Measure your experience not merely by the accolades you earn, but by the perspectives you gain and the person you become.</p>
+      <p>On behalf of my Executive Council, I look forward to welcoming you to PMUN ’27. The legacy is no longer just ours to uphold; it is yours to shape.</p>
+      <p>May the odds be in your favour,</p>
+      <div class="note-signoff">
+        Rameen Irfan<br>
+        Secretary-General, PMUN'27
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Director General -->
+  <div class="note-frame">
+    <h3 class="note-subheading">DIRECTOR GENERAL'S NOTE</h3>
+    <div class="star-rule">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
+    </div>
+    <div class="note-body">
+      <p>If you’re reading this, you’re either gauging how chaotic this conference will be, or you’re my mom checking if my name is spelled right. (Hi, Mom. It is.)</p>
+      <p>You might know me from that absolute bomb intro reel, trying to look mildly responsible as Head Boy, or serving as USG for Pandora—an unforgettable masterpiece that set the gold standard for flawless execution (no further questions). Now, I’m your Director General for PMUN '27.</p>
+      <p>In a world where it’s easy to stay in your own bubble, creating a space where people actually connect and build real friendships matters. When you look for the good in others, it’s amazing what you can pull off together. Bring your best energy—we’re making this weekend one to remember.</p>
+      <div class="note-signoff">
+        Yousuf Jawwad<br>
+        Director General, PMUN'27
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Chief of Staff (Taha Mahmood) -->
+  <div class="note-frame">
+    <h3 class="note-subheading">CHIEF OF STAFF'S NOTE</h3>
+    <div class="star-rule">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
+    </div>
+    <div class="note-body">
+      <p>There's a rumour about me. It's mostly true. Wherever things go slightly off script, a missing certificate, a chair that's 20 minutes late, a committee room that's somehow louder than it should be, I've usually been nearby. I'm not always the cause. I'm always convicted.</p>
+      <p>So naturally, PMUN made me Chief of Staff.</p>
+      <p>Which means I'm now the person who has to stop it. Run the schedule. Keep the secretariat on time. Be responsible, be composed, be seen being composed.</p>
+      <p>I'm told this is called growth.</p>
+      <p>Planning happens to be my speciality. Give me an afternoon and you'll get a tracker, a timeline, a colour coded schedule and a backup schedule for the schedule. Following them is a separate skill, and I'm still working on that one. I do my best work at 2 a.m. the night before a deadline, mostly because that's when I start.</p>
+      <p>But if you need something, anything, at any hour, I'm there. No question is too small, no panic too dramatic. If you can't find me, check the nearest chai stall.</p>
+      <p>Honestly, I'm not too stressed about any of it. Things will go wrong, they always do, and somehow it always works out.</p>
+      <div class="note-signoff">
+        Taha Mahmood<br>
+        Chief of Staff, PMUN'27
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Chief of Staff (Roohi Fuwad) -->
+  <div class="note-frame">
+    <h3 class="note-subheading">CHIEF OF STAFF'S NOTE</h3>
+    <div class="star-rule">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
+    </div>
+    <div class="note-body">
+      <p>It is with absolute honor that I welcome you to the Legacy Edition of Potohar Model United Nations as your Chief of Staff. Yes, you’re probably hearing my name for the first time, and I’m way past explaining it, but I promise you'll remember it. Being known as the ultimate mix of nice and scary with a reputation for always getting things done landed me right here. As President of Event Management as well, I thrive in the chaos of execution: the tight timelines, the last-minute saves, and turning ambitious ideas into reality. It’s exhausting, and honestly? I wouldn’t trade it for anything.</p>
+      <p>Getting PMUN’27 off the ground took everything from random late-night calls and being awoken by the EC to staying late in college, negotiating with the admin, keeping the host team on their toes, and surviving more plot twists than anyone signed up for. Every last-minute fix comes down to one thing: making sure you walk into the best conference in the twin cities, running effortlessly from start to finish.</p>
+      <p>Whether this is your first MUN or your tenth, consider me completely in your corner. If you’re confused, stressed, lost on campus, or need anything sorted during or after the conference, come find me, I’m always available and genuinely happy to help.</p>
+      <p>Show up prepared, bring your best arguments, and make every session count. I’ll be around making sure everything runs like clockwork. Here’s to a conference that’s sharp, unforgettable, and completely iconic.</p>
+      <p>Good luck!</p>
+      <div class="note-signoff">
+        Roohi Fuwad<br>
+        Chief of Staff, PMUN'27
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Under Secretary General (Mahad Bilal) -->
+  <div class="note-frame">
+    <h3 class="note-subheading">UNDER SECRETARY-GENERAL'S NOTE</h3>
+    <div class="star-rule">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
+    </div>
+    <div class="note-body">
+      <p>If you’ve ever seen a debater lose an argument and still walk out convinced they won ( lost the award btw ) , you’ll probably understand why I love the world of debates.</p>
+      <p>Debating has taught me that confidence, curiosity, and the ability to think on your feet can take you a long way , even when your entire argument is hanging by a thread.</p>
+      <p>But beyond the speeches, awards, and diplomatic chaos, MUN has always been about something much bigger: the people, the perspectives, and the memories we take home.</p>
+      <p>To our delegates, don’t just come to win a committee. Come to make your voice heard and meet people who might just become your favourite memories of this conference. Bring your arguments, ambition, and a little humour. Leave the hesitation at the door ( LITERALLY ).</p>
+      <p>Let’s make this edition of Potohar Model United Nations something worth arguing about long after it ends.</p>
+      <div class="note-signoff">
+        Mahad Bilal<br>
+        Under Secretary-General, PMUN'27
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Under Secretary General (Zara Reza) -->
+  <div class="note-frame">
+    <h3 class="note-subheading">UNDER SECRETARY-GENERAL'S NOTE</h3>
+    <div class="star-rule">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
+    </div>
+    <div class="note-body">
+      <p>Between dodging Academic deadlines, spending the last six years treating Debates like an actual sport, and surviving the logistics of running entire events from scratch, resting clearly isn't in my vocabulary. So naturally, stepping in as your Under Secretary General for PMUN’27 felt like the next logical side quest.</p>
+      <p>If you need to find me, best of luck!! Because miss cant-sit-still quite literally has never stayed in the same spot for more than a minute. In all seriousness though, please don't hesitate to reach out to me for any queries or concerns (whenever you do find me).</p>
+      <p>Putting this conference together took 7 mental break downs, approximately 23 panic attacks and a medically concerning amount of caffeine all so you get a weekend that feels electric. Hope you all make the quality of debate this year worth it! Best of luck kids.</p>
+      <div class="note-signoff">
+        Zara Reza<br>
+        Under Secretary-General, PMUN'27
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Assistant Director General (Abdul Wasay) -->
+  <div class="note-frame">
+    <h3 class="note-subheading">ASSISTANT DIRECTOR GENERAL'S NOTE</h3>
+    <div class="star-rule">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
+    </div>
+    <div class="note-body">
+      <p>Good Morning, Good evening and especially a good night to all the delegates reading this, this is one half of your Assistant Director Generals, Abdul Wasay here.</p>
+      <p>You may recognise me from last year’s PMUN, rushing in between committee rooms, serving trays of tea and breakfast for the chairs. But be rest assured, the journey from Chai Wala to ADG has not been an easy one, and truly broke me down; only to be rebuilt in a more humble mold. The heritage of PMUN is not unbeknownst to me, as I have closely observed the evolution of the MUN circuit and seen how PMUN has grown alongside it, becoming one of the flagship MUNs of the twin cities, and make no mistake, I have worked relentlessly to ensure that PMUN becomes THE model UN to attend in the circuit.</p>
+      <p>The burden we carry on our shoulders, and the Legacy we must reinforce is often times daunting, but being reminded of the legacy of those who came before me is comforting when the pressure gets too much.<br>
+      I hope to see all of you, placards in hand, ready to leave it all on the debate room floor. And please, never feel too intimidated to reach out to me regarding any questions, queries or complaints (I will be taking them personally).</p>
+      <p>Finally, remember to have a good time, and best of luck!</p>
+      <div class="note-signoff">
+        Abdul Wasay<br>
+        Assistant Director General, PMUN'27
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Assistant Director General (Syed Saad Ali) -->
+  <div class="note-frame">
+    <h3 class="note-subheading">ASSISTANT DIRECTOR GENERAL'S NOTE</h3>
+    <div class="star-rule">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
+    </div>
+    <div class="note-body">
+      <p>After countless sleepless nights, back to back meetings and peak physical and mental exhaustion, i couldnt be happier to finally present to you our PMUN Edition VI.</p>
+      <p>For us, PMUN is not just debate. It is an opportunity to observe talent, polish your speaking skills and in some cases, explore a side of yourself you have never met before and this year, we have aimed to give you exactly that.</p>
+      <p>If you ever have any "point of parliamentary inquery" you can find me in the nearest ongoing arguement over geopolitics. With my favourite moto of 'debate over everything else' u can count on me to ensure no points of order are raised in any of our committees.</p>
+      <p>This event has truly been memorable to host, and i couldnt be more honoured to be welcoming you all. Best of luck delegates!</p>
+      <div class="note-signoff">
+        Syed Saad Ali<br>
+        Assistant Director General, PMUN'27
       </div>
     </div>
   </div>
