@@ -11,7 +11,7 @@
   *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
   html,body{width:100%;max-width:100%;overflow-x:hidden}
   body{
-    background-color:#491627;
+    background-color:#520c14;
     color:#ecdbbd;
     font-family:'The Seasons','Cormorant Garamond',Georgia,serif;
     line-height:1.6;
@@ -25,7 +25,7 @@
     inset:0;
     width:100vw;
     height:100lvh;
-    background:#491627 url('bg.png') center top / cover no-repeat;
+    background:#520c14 url('bg.png') center top / cover no-repeat;
     z-index:-1;
     pointer-events:none;
     transform:translateZ(0);
@@ -41,7 +41,7 @@
     position:sticky;
     top:0;
     z-index:100;
-    background:rgba(56,14,28,.72);
+    background:rgba(68,10,16,.72);
     backdrop-filter:blur(12px);
     -webkit-backdrop-filter:blur(12px);
     border-bottom:1px solid rgba(236,219,189,.18);
@@ -52,7 +52,7 @@
     gap:.75rem;
     transition:background .25s ease, border-color .25s ease;
   }
-  header:hover{background:rgba(56,14,28,.85);border-bottom-color:rgba(236,219,189,.32)}
+  header:hover{background:rgba(68,10,16,.86);border-bottom-color:rgba(236,219,189,.32)}
 
   .brand{display:flex;align-items:center;gap:.9rem;font-size:1.95rem;font-weight:400;letter-spacing:.06em;text-decoration:none;color:#ecdbbd;transition:opacity .2s ease, transform .12s ease;min-width:0}
   .brand:hover{opacity:.85}
@@ -75,14 +75,14 @@
     font-weight:700;
     text-transform:uppercase;
     letter-spacing:.08em;
-    background:rgba(45,10,22,.45);
+    background:rgba(52,8,12,.48);
     transition:background .25s ease, color .25s ease, box-shadow .25s ease, transform .12s ease;
     white-space:nowrap;
     flex-shrink:0;
   }
   .nav-btn:hover{
     background:#ecdbbd;
-    color:#491627;
+    color:#520c14;
     box-shadow:0 0 18px rgba(236,219,189,.28);
   }
   .nav-btn:active{
@@ -170,7 +170,7 @@
     display:inline-block;
     width:100%;
     max-width:300px;
-    background:rgba(102,18,30,.82);
+    background:rgba(128,16,24,.84);
     border:1px solid rgba(236,219,189,.65);
     border-radius:3px;
     color:#ecdbbd;
@@ -184,14 +184,14 @@
     transition:background .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease, transform .12s ease;
   }
   .reg-btn:hover{
-    background:#7d1626;
+    background:#99121e;
     border-color:#ecdbbd;
     color:#fff4df;
-    box-shadow:0 0 18px rgba(155,24,43,.45);
+    box-shadow:0 0 18px rgba(175,18,30,.45);
   }
   .reg-btn:active{
     transform:scale(.96);
-    background:#540d18;
+    background:#630912;
   }
 
   .reg-footnote{text-align:center;font-family:'DM Sans',Arial,sans-serif;font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;opacity:.92;margin-top:1.4rem;line-height:1.6}
@@ -220,7 +220,7 @@
     border-color:rgba(236,219,189,.35);
   }
   .committee-item.is-open{
-    background:rgba(45,10,22,.62);
+    background:rgba(52,8,12,.66);
     border-color:rgba(236,219,189,.78);
     box-shadow:0 8px 26px rgba(0,0,0,.35);
   }
@@ -258,22 +258,20 @@
     font-weight:700;
     letter-spacing:.14em;
     text-transform:uppercase;
-    color:#491627;
+    color:#520c14;
     background:#ecdbbd;
     padding:.18rem .5rem;
     border-radius:3px;
     margin-bottom:.55rem;
   }
-  .committee-agenda-card p,.committee-agenda-card li{
+  .committee-agenda-card p{
     font-family:'DM Sans',Arial,sans-serif;
     font-size:.82rem;
     line-height:1.48;
     color:#ecdbbd;
     opacity:.94;
+    margin:0;
   }
-  .committee-agenda-card p{margin-bottom:.45rem}
-  .committee-agenda-card ul{padding-left:1.05rem;margin:.25rem 0 0}
-  .committee-agenda-card li{margin-bottom:.3rem}
 
   /* Contact Info Segment Below Committees */
   .contact-section{
@@ -498,13 +496,7 @@
       <h4>UNSC (Round Table)</h4>
       <div class="committee-hint">Click for Agenda</div>
       <div class="committee-agenda-card">
-        <span class="agenda-badge">Round Table • 15 Countries</span>
         <p><strong>Agenda:</strong> The Weaponisation of Outer Space and the Threat of an Orbital Arms Race</p>
-        <ul>
-          <li>Delegation only — no private delegates</li>
-          <li>P5 (China, Russia, UK, USA, France) + 10 other countries</li>
-          <li>In-depth research &amp; exact milestones</li>
-        </ul>
       </div>
     </div>
 
@@ -514,8 +506,7 @@
       <h4>UNHRC</h4>
       <div class="committee-hint">Click for Agenda</div>
       <div class="committee-agenda-card">
-        <span class="agenda-badge">UNGA</span>
-        <p><strong>Topic Area A:</strong> Addressing Algorithmic Exploitation, Digital Manipulation, and the Commercialisation of Children's Personal Data in the Digital Age.</p>
+        <p><strong>Agenda:</strong> Addressing Algorithmic Exploitation, Digital Manipulation, and the Commercialisation of Children's Personal Data in the Digital Age.</p>
       </div>
     </div>
 
@@ -525,7 +516,6 @@
       <h4>UNCSW</h4>
       <div class="committee-hint">Click for Agenda</div>
       <div class="committee-agenda-card">
-        <span class="agenda-badge">ECOSOC</span>
         <p><strong>Agenda:</strong> Addressing Gender-Based Economic Discrimination through the Regulation of Gender-Based Price Disparities ('Pink Tax')</p>
       </div>
     </div>
@@ -536,7 +526,6 @@
       <h4>UN Legal</h4>
       <div class="committee-hint">Click for Agenda</div>
       <div class="committee-agenda-card">
-        <span class="agenda-badge">UNGA</span>
         <p><strong>Agenda:</strong> Examining the Immunity of Heads of State in the Prosecution of International Crimes</p>
       </div>
     </div>
@@ -547,7 +536,6 @@
       <h4>DISEC</h4>
       <div class="committee-hint">Click for Agenda</div>
       <div class="committee-agenda-card">
-        <span class="agenda-badge">UNGA</span>
         <p><strong>Agenda:</strong> Preventing State Sponsored Cyber Attacks On Critical Infrastructure and Strengthening International Norms Of Responsible State Behavior In Cyber Space</p>
       </div>
     </div>
@@ -558,7 +546,6 @@
       <h4>SPECPOL</h4>
       <div class="committee-hint">Click for Agenda</div>
       <div class="committee-agenda-card">
-        <span class="agenda-badge">UNGA</span>
         <p><strong>Agenda:</strong> The Question of Political Sovereignty over Disputed Maritime Territories and Uninhabited Islands.</p>
       </div>
     </div>
@@ -569,7 +556,6 @@
       <h4>PNA</h4>
       <div class="committee-hint">Click for Agenda</div>
       <div class="committee-agenda-card">
-        <span class="agenda-badge">Specialised</span>
         <p><strong>Agenda:</strong> Re-evaluating Pakistan's Prevention of Electronic Crimes Act (PECA): Balancing Digital Accountability, Freedom of Expression, and State Regulation of Online Spaces.</p>
       </div>
     </div>
@@ -580,7 +566,6 @@
       <h4>ICAC</h4>
       <div class="committee-hint">Click for Agenda</div>
       <div class="committee-agenda-card">
-        <span class="agenda-badge">Specialised</span>
         <p><strong>Agenda:</strong> ICAC Open Agenda</p>
       </div>
     </div>
@@ -591,7 +576,6 @@
       <h4>SOCHUM (Junior)</h4>
       <div class="committee-hint">Click for Agenda</div>
       <div class="committee-agenda-card">
-        <span class="agenda-badge">Junior Committee</span>
         <p><strong>Agenda:</strong> Ensuring Equal Opportunities for Children with Disabilities</p>
       </div>
     </div>
@@ -602,8 +586,8 @@
       <h4>DOOMSDAY</h4>
       <div class="committee-hint">Click for Agenda</div>
       <div class="committee-agenda-card">
-        <span class="agenda-badge">Specialised • Reel</span>
-        <p><strong>Agenda:</strong> Doomsday Open Agenda (REEL)</p>
+        <span class="agenda-badge">Specialised</span>
+        <p><strong>Agenda:</strong> Doomsday Open Agenda</p>
       </div>
     </div>
   </div>
