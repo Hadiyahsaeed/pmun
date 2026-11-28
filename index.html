@@ -10,9 +10,25 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
   html,body{width:100%;max-width:100%;overflow-x:hidden}
-  body{background:#491627 url('bg.png') center top/cover no-repeat;color:#ecdbbd;font-family:'The Seasons','Cormorant Garamond',Georgia,serif;line-height:1.6}
-  @media(min-width:961px){
-    body{background-attachment:fixed}
+  body{
+    background-color:#491627;
+    color:#ecdbbd;
+    font-family:'The Seasons','Cormorant Garamond',Georgia,serif;
+    line-height:1.6;
+    position:relative;
+  }
+
+  /* Viewport-locked background layer so mobile GPUs never drop or over-stretch bg.png */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    width:100vw;
+    height:100lvh;
+    background:#491627 url('bg.png') center top / cover no-repeat;
+    z-index:-1;
+    pointer-events:none;
+    transform:translateZ(0);
   }
 
   @keyframes pageFadeIn {
@@ -568,7 +584,6 @@
 
   fadeTargets.forEach((el) => fadeObserver.observe(el));
 
-  // Safety fallback so mobile browsers never leave tall sections hidden
   setTimeout(() => {
     fadeTargets.forEach((el) => el.classList.add('is-visible'));
   }, 1800);
