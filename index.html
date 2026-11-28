@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
-  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  html,body{width:100%;max-width:100%;overflow-x:clip}
   body{
     background-color:#520c14;
     color:#ecdbbd;
@@ -36,12 +36,15 @@
     to { opacity: 1; }
   }
 
-  /* Translucent Minimal Header */
+  /* Frozen Translucent Header */
   header{
+    position:-webkit-sticky;
     position:sticky;
     top:0;
-    z-index:100;
-    background:rgba(68,10,16,.72);
+    left:0;
+    width:100%;
+    z-index:1000;
+    background:rgba(68,10,16,.78);
     backdrop-filter:blur(12px);
     -webkit-backdrop-filter:blur(12px);
     border-bottom:1px solid rgba(236,219,189,.18);
@@ -52,7 +55,7 @@
     gap:.75rem;
     transition:background .25s ease, border-color .25s ease;
   }
-  header:hover{background:rgba(68,10,16,.86);border-bottom-color:rgba(236,219,189,.32)}
+  header:hover{background:rgba(68,10,16,.9);border-bottom-color:rgba(236,219,189,.32)}
 
   .brand{display:flex;align-items:center;gap:.9rem;font-size:1.95rem;font-weight:400;letter-spacing:.06em;text-decoration:none;color:#ecdbbd;transition:opacity .2s ease, transform .12s ease;min-width:0}
   .brand:hover{opacity:.85}
