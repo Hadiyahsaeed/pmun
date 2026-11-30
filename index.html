@@ -303,6 +303,9 @@
     border-radius:8px;
     background:rgba(255,255,255,.02);
   }
+  .contact-box.full-span{
+    grid-column:1 / -1;
+  }
   .contact-label{
     font-family:'DM Sans',Arial,sans-serif;
     font-size:.72rem;
@@ -310,11 +313,11 @@
     letter-spacing:.16em;
     text-transform:uppercase;
     opacity:.8;
-    margin-bottom:.4rem;
+    margin-bottom:.45rem;
   }
   .contact-value{
     font-size:clamp(1.08rem,1.7vw,1.32rem);
-    line-height:1.45;
+    line-height:1.5;
     overflow-wrap:anywhere;
   }
   .contact-value a{
@@ -326,6 +329,15 @@
   .contact-value a:hover{
     color:#fff4df;
     border-color:#fff4df;
+  }
+  .coord-list{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:.6rem 2.2rem;
+  }
+  .coord-item{
+    white-space:nowrap;
   }
 
   /* Executive Council Notes */
@@ -356,6 +368,7 @@
     .committees-grid{grid-template-columns:repeat(2,1fr);gap:2rem 1rem}
     .committee-item.center-last{grid-column:auto}
     .contact-grid{grid-template-columns:1fr}
+    .contact-box.full-span{grid-column:auto}
   }
   @media(max-width:600px){
     header{padding:.55rem 4%}
@@ -376,6 +389,8 @@
     .gallery-grid{grid-template-columns:1fr;gap:1rem}
     .gallery-slot,.gallery-slot.wide{height:220px}
     .contact-frame{padding:1.6rem 1rem}
+    .coord-list{flex-direction:column;gap:.45rem}
+    .coord-item{white-space:normal}
     .note-frame{padding:1.9rem 1.1rem}
     .note-frame + .note-frame{margin-top:1.5rem}
     .note-frame .star-rule{margin:0 auto 1.4rem}
@@ -519,7 +534,7 @@
       <h4>UNCSW</h4>
       <div class="committee-hint">Click for Agenda</div>
       <div class="committee-agenda-card">
-        <p><strong>Agenda:</strong> Addressing the systematic exclusion of Afghan women and girls from education, employment and publoc life under de facto Taliban rule.</p>
+        <p><strong>Agenda:</strong> Addressing Gender-Based Economic Discrimination through the Regulation of Gender-Based Price Disparities ('Pink Tax')</p>
       </div>
     </div>
 
@@ -611,6 +626,13 @@
       <div class="contact-box">
         <div class="contact-label">Campus Address</div>
         <div class="contact-value">Khasra # 2846, Model Town Humak, Swan Camp, Main GT Road (N-5), Islamabad</div>
+      </div>
+      <div class="contact-box full-span">
+        <div class="contact-label">ACE Coordinators</div>
+        <div class="contact-value coord-list">
+          <span class="coord-item">Alina Ejaz &mdash; <a href="tel:+923335993313">+92 333 5993313</a></span>
+          <span class="coord-item">Maria Amir &mdash; <a href="tel:+923305894346">+92 330 5894346</a></span>
+        </div>
       </div>
     </div>
   </div>
