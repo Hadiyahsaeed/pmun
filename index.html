@@ -10,399 +10,696 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
   html,body{width:100%;max-width:100%;overflow-x:clip}
+  :root{
+    --bg:#280509;
+    --surface:#38080e;
+    --surface-2:#4a0b13;
+    --accent:#8c111e;
+    --accent-bright:#b31626;
+    --gold:#ecdbbd;
+    --gold-dim:rgba(236,219,189,.68);
+    --border:rgba(236,219,189,.2);
+    --border-strong:rgba(236,219,189,.48);
+  }
   body{
-    background-color:#520c14;
-    color:#ecdbbd;
-    font-family:'The Seasons','Cormorant Garamond',Georgia,serif;
+    background:var(--bg);
+    color:var(--gold);
+    font-family:'DM Sans',Arial,sans-serif;
     line-height:1.6;
     position:relative;
   }
-
-  /* Viewport-locked background layer so mobile GPUs never drop or over-stretch bg.png */
   body::before{
     content:"";
     position:fixed;
     inset:0;
     width:100vw;
     height:100lvh;
-    background:#520c14 url('bg.png') center top / cover no-repeat;
+    background:radial-gradient(circle at 80% 10%, rgba(140,17,30,.28), transparent 55%),
+               url('bg.png') center top / cover no-repeat;
+    opacity:.32;
     z-index:-1;
     pointer-events:none;
     transform:translateZ(0);
   }
 
-  @keyframes pageFadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
+  h1,h2,h3,.serif{font-family:'The Seasons','Cormorant Garamond',Georgia,serif;font-weight:400}
 
-  /* Frozen Translucent Header */
+  /* Frozen Editorial Navbar */
   header{
     position:-webkit-sticky;
     position:sticky;
     top:0;
-    left:0;
-    width:100%;
     z-index:1000;
-    background:rgba(68,10,16,.78);
-    backdrop-filter:blur(12px);
-    -webkit-backdrop-filter:blur(12px);
-    border-bottom:1px solid rgba(236,219,189,.18);
-    padding:.55rem 5%;
+    background:rgba(36,4,8,.82);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+    padding:.75rem 5%;
     display:flex;
     justify-content:space-between;
+    align-items:center;
+    gap:1rem;
+  }
+  .brand{
+    display:flex;
     align-items:center;
     gap:.75rem;
-    transition:background .25s ease, border-color .25s ease;
-  }
-  header:hover{background:rgba(68,10,16,.9);border-bottom-color:rgba(236,219,189,.32)}
-
-  .brand{display:flex;align-items:center;gap:.9rem;font-size:1.95rem;font-weight:400;letter-spacing:.06em;text-decoration:none;color:#ecdbbd;transition:opacity .2s ease, transform .12s ease;min-width:0}
-  .brand:hover{opacity:.85}
-  .brand:active{transform:scale(.98)}
-  .brand span{white-space:nowrap}
-  .brand-logo{
-    height:98px;
-    width:auto;
-    object-fit:contain;
-    display:block;
+    text-decoration:none;
+    color:var(--gold);
+    font-family:'The Seasons','Cormorant Garamond',Georgia,serif;
+    font-size:1.55rem;
+    letter-spacing:.05em;
     flex-shrink:0;
   }
-
-  .nav-btn{
-    color:#ecdbbd;
-    text-decoration:none;
-    font-size:1.2rem;
-    border:1.5px solid #ecdbbd;
-    padding:.45rem 1.85rem;
-    font-weight:700;
-    text-transform:uppercase;
-    letter-spacing:.08em;
-    background:rgba(52,8,12,.48);
-    transition:background .25s ease, color .25s ease, box-shadow .25s ease, transform .12s ease;
-    white-space:nowrap;
-    flex-shrink:0;
-  }
-  .nav-btn:hover{
-    background:#ecdbbd;
-    color:#520c14;
-    box-shadow:0 0 18px rgba(236,219,189,.28);
-  }
-  .nav-btn:active{
-    transform:scale(.96);
-    box-shadow:0 0 8px rgba(236,219,189,.2);
-  }
-
-  /* Sections & Dividers */
-  section{padding:3.8rem 5%;max-width:1240px;margin:0 auto}
-  .section-title{text-align:center;font-size:clamp(1.75rem,3.6vw,2.75rem);font-weight:700;margin-bottom:.6rem}
-  .divider{display:flex;align-items:center;justify-content:center;gap:.8rem;max-width:580px;margin:0 auto 2.5rem}
-  .divider::before,.divider::after{content:"";flex:1;height:1px;background:#ecdbbd;opacity:.7}
-  .divider span{font-size:1rem;line-height:1}
-
-  /* Four-Point Star Rule */
-  .star-heading{text-align:center;font-size:clamp(1.55rem,3.4vw,2.65rem);font-weight:400;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.55rem;line-height:1.22}
-  .star-rule{display:flex;align-items:center;justify-content:center;max-width:740px;margin:0 auto 2.6rem}
-  .star-rule::before,.star-rule::after{content:"";flex:1;height:1px;background:rgba(236,219,189,.55)}
-  .star-rule svg{width:18px;height:18px;fill:#ecdbbd;margin:0 .65rem;flex-shrink:0}
-
-  /* Pure Fade-In States */
-  .hero-section{
-    max-width:1240px;
-    margin:0 auto;
-    padding:1.25rem 5% 2rem;
-    opacity:0;
-    animation:pageFadeIn .85s ease forwards;
-  }
-  .fade-section{opacity:0;transition:opacity .7s ease}
-  .fade-section.is-visible{opacity:1}
-
-  /* Hero - Aligned to Registrations & Executive Council Notes Edges */
-  .hero-frame{
-    width:100%;
-    border:1.5px solid rgba(236,219,189,.72);
-    padding:clamp(1.8rem, 3.2vw, 2.5rem) clamp(1rem, 3vw, 2.5rem) clamp(2rem, 3.5vw, 2.8rem);
-    text-align:center;
-    position:relative;
-    overflow:hidden;
-    background:radial-gradient(circle at 50% 35%, rgba(236,219,189,.05), transparent 68%);
-    transition:border-color .3s ease;
-  }
-  .hero-frame:hover{border-color:#ecdbbd}
-  .hero-logo{
-    width:min(310px, 68vw);
-    height:auto;
-    object-fit:contain;
-    margin:0 auto .6rem;
-    display:block;
-  }
-  .hero-frame h1{font-size:clamp(1.7rem,4.5vw,3.45rem);font-weight:400;margin-bottom:.25rem;line-height:1.15}
-  .motto{font-size:clamp(1.1rem,2.3vw,1.85rem);margin-bottom:1rem;letter-spacing:.04em}
-  .hero-frame .divider{margin:0 auto 1.15rem;max-width:min(540px, 90%)}
-  .dates{font-size:clamp(.72rem,3.1vw,1.65rem);letter-spacing:clamp(.03em, .35vw, .24em);margin-bottom:.75rem;white-space:nowrap}
-  .venue{font-size:clamp(.72rem,1.5vw,1.05rem);letter-spacing:clamp(.12em, .55vw, .48em);text-transform:uppercase;line-height:1.45}
-
-  /* Registrations */
-  .reg-heading{text-align:center;font-size:clamp(1.65rem,3.2vw,2.55rem);font-weight:400;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2rem}
-  .reg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:1.6rem}
-  .reg-card{
-    background:rgba(255,255,255,.05);
-    backdrop-filter:blur(4px);
-    border:1px solid rgba(236,219,189,.45);
-    border-radius:8px;
-    padding:2rem 1.5rem 1.6rem;
-    text-align:center;
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
-    align-items:center;
-    min-height:345px;
-    transition:border-color .25s ease, background .25s ease, box-shadow .25s ease;
-  }
-  .reg-card:hover{
-    border-color:#ecdbbd;
-    background:rgba(255,255,255,.09);
-    box-shadow:0 8px 28px rgba(0,0,0,.35), inset 0 0 18px rgba(236,219,189,.06);
-  }
-  .reg-card h3{font-size:clamp(1.35rem,2.1vw,1.85rem);font-weight:400;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;margin-bottom:.3rem}
-  .reg-sub{font-family:'DM Sans',Arial,sans-serif;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
-  .reg-price{font-size:clamp(1.95rem,3.3vw,3.1rem);font-weight:400;letter-spacing:.04em;line-height:1.15;margin:1.5rem 0}
-  .reg-price-dual{display:flex;flex-direction:column;gap:.45rem;margin:1.2rem 0}
-  .reg-price-dual span{display:block;font-size:clamp(1.25rem,2vw,1.75rem);font-weight:400;letter-spacing:.04em;line-height:1.25}
-  .reg-btn{
-    display:inline-block;
-    width:100%;
-    max-width:300px;
-    background:rgba(128,16,24,.84);
-    border:1px solid rgba(236,219,189,.65);
-    border-radius:3px;
-    color:#ecdbbd;
-    text-decoration:none;
-    font-family:'DM Sans',Arial,sans-serif;
-    font-size:.78rem;
-    font-weight:500;
+  .brand img{height:52px;width:auto;object-fit:contain;display:block}
+  .brand-tag{
+    font-family:'DM Sans',sans-serif;
+    font-size:.68rem;
     letter-spacing:.14em;
     text-transform:uppercase;
-    padding:.78rem 1rem;
-    transition:background .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease, transform .12s ease;
-  }
-  .reg-btn:hover{
-    background:#99121e;
-    border-color:#ecdbbd;
-    color:#fff4df;
-    box-shadow:0 0 18px rgba(175,18,30,.45);
-  }
-  .reg-btn:active{
-    transform:scale(.96);
-    background:#630912;
+    padding:.18rem .5rem;
+    border:1px solid var(--border-strong);
+    border-radius:999px;
+    opacity:.85;
   }
 
-  .reg-footnote{text-align:center;font-family:'DM Sans',Arial,sans-serif;font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;opacity:.92;margin-top:1.4rem;line-height:1.6}
+  nav.nav-links{
+    display:flex;
+    align-items:center;
+    gap:1.6rem;
+  }
+  nav.nav-links a{
+    color:var(--gold);
+    text-decoration:none;
+    font-size:.82rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    opacity:.82;
+    transition:opacity .2s ease;
+  }
+  nav.nav-links a:hover{opacity:1}
 
-  /* About */
-  .about-text{max-width:1040px;margin:0 auto 2.4rem;text-align:center;font-size:clamp(1.05rem,1.8vw,1.38rem);line-height:1.62}
-  .gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
-  .gallery-slot{border:2px solid rgba(236,219,189,.8);border-radius:14px;overflow:hidden;height:310px;transition:border-color .25s ease, box-shadow .25s ease}
-  .gallery-slot:hover{border-color:#ecdbbd;box-shadow:0 8px 24px rgba(0,0,0,.4)}
-  .gallery-slot.wide{grid-column:1/-1;height:360px}
-  .gallery-slot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
-  .gallery-slot:hover img{transform:scale(1.03)}
+  .nav-cta{
+    background:var(--accent);
+    color:var(--gold);
+    border:1px solid var(--border-strong);
+    padding:.55rem 1.35rem;
+    border-radius:999px;
+    font-size:.8rem;
+    font-weight:700;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    text-decoration:none;
+    white-space:nowrap;
+    transition:background .2s ease, transform .15s ease, box-shadow .2s ease;
+    flex-shrink:0;
+  }
+  .nav-cta:hover{
+    background:var(--accent-bright);
+    box-shadow:0 0 20px rgba(179,22,38,.45);
+  }
+  .nav-cta:active{transform:scale(.96)}
 
-  /* Committees - Solid #ecdbbd Beige Across All 10 Logos + Expandable Agenda Cards */
-  .committees-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6rem 1.8rem;text-align:center;max-width:1060px;margin:0 auto}
-  .committee-item{
-    padding:.75rem .65rem;
+  /* Hero with Full-Bleed video.mp4 */
+  .hero{
+    position:relative;
+    min-height:calc(100vh - 76px);
+    display:flex;
+    align-items:center;
+    padding:4rem 5% 3.5rem;
+    overflow:hidden;
+    border-bottom:1px solid var(--border);
+  }
+  .hero-video{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:0;
+    filter:brightness(.48) saturate(1.08);
+  }
+  .hero-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg, rgba(36,4,8,.55) 0%, rgba(40,5,9,.72) 55%, rgba(40,5,9,.98) 100%),
+               radial-gradient(circle at 25% 40%, rgba(140,17,30,.32), transparent 65%);
+    z-index:1;
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    max-width:1240px;
+    width:100%;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1.25fr .85fr;
+    gap:3rem;
+    align-items:end;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:.55rem;
+    font-size:.76rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    background:rgba(56,8,14,.72);
+    border:1px solid var(--border-strong);
+    padding:.38rem .95rem;
+    border-radius:999px;
+    margin-bottom:1.35rem;
+  }
+  .eyebrow-dot{
+    width:7px;height:7px;border-radius:50%;
+    background:#e04856;
+    box-shadow:0 0 8px #e04856;
+  }
+  .hero h1{
+    font-size:clamp(2.5rem,5.4vw,4.65rem);
+    line-height:1.05;
+    letter-spacing:-.01em;
+    margin-bottom:.75rem;
+  }
+  .hero-motto{
+    font-family:'The Seasons','Cormorant Garamond',Georgia,serif;
+    font-size:clamp(1.2rem,2vw,1.6rem);
+    letter-spacing:.12em;
+    opacity:.92;
+    margin-bottom:1rem;
+  }
+  .hero-desc{
+    max-width:560px;
+    font-size:1rem;
+    color:var(--gold-dim);
+    margin-bottom:1.85rem;
+    line-height:1.65;
+  }
+  .hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.9rem;
+    margin-bottom:2.2rem;
+  }
+  .btn-primary{
+    background:var(--gold);
+    color:#38080e;
+    padding:.82rem 1.75rem;
+    border-radius:999px;
+    font-size:.82rem;
+    font-weight:700;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    text-decoration:none;
+    transition:transform .15s ease, box-shadow .2s ease;
+  }
+  .btn-primary:hover{box-shadow:0 0 24px rgba(236,219,189,.4);transform:translateY(-1px)}
+  .btn-secondary{
+    background:rgba(56,8,14,.68);
+    color:var(--gold);
+    border:1px solid var(--border-strong);
+    padding:.82rem 1.75rem;
+    border-radius:999px;
+    font-size:.82rem;
+    font-weight:500;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    text-decoration:none;
+    transition:background .2s ease, border-color .2s ease;
+  }
+  .btn-secondary:hover{background:rgba(140,17,30,.55);border-color:var(--gold)}
+
+  .hero-meta{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:1rem;
+    max-width:560px;
+    padding-top:1.35rem;
+    border-top:1px solid var(--border);
+  }
+  .meta-label{
+    font-size:.7rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    opacity:.68;
+    margin-bottom:.2rem;
+  }
+  .meta-val{
+    font-family:'The Seasons','Cormorant Garamond',Georgia,serif;
+    font-size:1.15rem;
+    letter-spacing:.03em;
+  }
+
+  /* Hero Right Panel: Countdown + Quick Stats */
+  .hero-panel{
+    background:rgba(46,6,11,.78);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border:1px solid var(--border-strong);
+    border-radius:18px;
+    padding:1.85rem;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .panel-kicker{
+    font-size:.72rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    opacity:.78;
+    margin-bottom:1rem;
+  }
+  .countdown-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:.65rem;
+    margin-bottom:1.5rem;
+  }
+  .cd-box{
+    background:rgba(255,255,255,.04);
+    border:1px solid var(--border);
     border-radius:12px;
-    border:1px solid transparent;
-    cursor:pointer;
-    transition:background .25s ease, border-color .25s ease, box-shadow .25s ease;
-    outline:none;
+    padding:.85rem .4rem;
+    text-align:center;
   }
-  .committee-item:hover,.committee-item:focus-visible{
-    background:rgba(255,255,255,.05);
-    border-color:rgba(236,219,189,.35);
+  .cd-num{
+    font-family:'The Seasons','Cormorant Garamond',Georgia,serif;
+    font-size:clamp(1.65rem,2.5vw,2.2rem);
+    line-height:1.1;
+    display:block;
   }
-  .committee-item.is-open{
-    background:rgba(52,8,12,.66);
-    border-color:rgba(236,219,189,.78);
-    box-shadow:0 8px 26px rgba(0,0,0,.35);
-  }
-  .committee-item.center-last{grid-column:2}
-  .committee-icon-wrap{width:142px;height:142px;margin:0 auto .55rem;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:filter .25s ease}
-  .committee-item:hover .committee-icon-wrap,.committee-item.is-open .committee-icon-wrap{filter:drop-shadow(0 0 10px rgba(236,219,189,.32))}
-  .committee-icon-wrap img{width:100%;height:100%;object-fit:contain;filter:url(#beige-uniform)}
-  .committee-item.pna-item .committee-icon-wrap img{transform:scale(1.22);filter:url(#beige-uniform)}
-  .committee-item.dday-item .committee-icon-wrap img{filter:url(#beige-solid-fill)}
-  .committee-item h4{font-size:clamp(1.05rem,1.4vw,1.25rem);font-weight:400;text-transform:uppercase;letter-spacing:.06em}
-  .committee-hint{
-    font-family:'DM Sans',Arial,sans-serif;
-    font-size:.66rem;
+  .cd-lbl{
+    font-size:.64rem;
     letter-spacing:.14em;
     text-transform:uppercase;
     opacity:.72;
     margin-top:.25rem;
+    display:block;
   }
-
-  .committee-agenda-card{
-    display:none;
-    margin-top:.9rem;
-    padding:1rem .95rem;
-    border-top:1px solid rgba(236,219,189,.35);
-    border-radius:8px;
-    background:rgba(255,255,255,.03);
-    text-align:left;
-    animation:pageFadeIn .28s ease;
-  }
-  .committee-item.is-open .committee-agenda-card{display:block}
-  .agenda-badge{
-    display:inline-block;
-    font-family:'DM Sans',Arial,sans-serif;
-    font-size:.65rem;
-    font-weight:700;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-    color:#520c14;
-    background:#ecdbbd;
-    padding:.18rem .5rem;
-    border-radius:3px;
-    margin-bottom:.55rem;
-  }
-  .committee-agenda-card p{
-    font-family:'DM Sans',Arial,sans-serif;
-    font-size:.82rem;
-    line-height:1.48;
-    color:#ecdbbd;
-    opacity:.94;
-    margin:0;
-  }
-
-  /* Contact Info Segment Below Committees */
-  .contact-section{
-    padding-top:1.2rem;
-    padding-bottom:2.8rem;
-  }
-  .contact-frame{
-    border:1px solid rgba(236,219,189,.45);
-    padding:2.2rem 2rem;
-    text-align:center;
-    background:rgba(255,255,255,.025);
-    transition:border-color .3s ease;
-  }
-  .contact-frame:hover{border-color:rgba(236,219,189,.75)}
-  .contact-frame .star-rule{max-width:520px;margin:0 auto 1.6rem}
-  .contact-grid{
+  .panel-stats{
     display:grid;
     grid-template-columns:repeat(2,1fr);
+    gap:.8rem;
+    padding-top:1.25rem;
+    border-top:1px solid var(--border);
+  }
+  .stat-pill{
+    background:rgba(255,255,255,.03);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:.85rem 1rem;
+  }
+  .stat-pill strong{
+    display:block;
+    font-family:'The Seasons','Cormorant Garamond',Georgia,serif;
+    font-size:1.55rem;
+    font-weight:400;
+    line-height:1.15;
+  }
+  .stat-pill span{
+    font-size:.74rem;
+    opacity:.78;
+  }
+
+  /* Continuous Ticker Marquee */
+  .marquee-wrap{
+    overflow:hidden;
+    border-bottom:1px solid var(--border);
+    background:rgba(56,8,14,.55);
+    padding:.85rem 0;
+    white-space:nowrap;
+  }
+  .marquee-track{
+    display:inline-flex;
+    gap:2.5rem;
+    animation:marqueeScroll 28s linear infinite;
+  }
+  .marquee-track span{
+    font-family:'The Seasons','Cormorant Garamond',Georgia,serif;
+    font-size:1.15rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    opacity:.88;
+  }
+  .marquee-track span::after{
+    content:"\2726";
+    margin-left:2.5rem;
+    opacity:.55;
+  }
+  @keyframes marqueeScroll{
+    from{transform:translateX(0)}
+    to{transform:translateX(-50%)}
+  }
+
+  /* Sections & Editorial Headers */
+  section{padding:5rem 5%;max-width:1240px;margin:0 auto}
+  .sec-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
     gap:1.5rem;
-    max-width:920px;
-    margin:0 auto;
+    margin-bottom:2.6rem;
+    padding-bottom:1.2rem;
+    border-bottom:1px solid var(--border);
   }
-  .contact-box{
-    padding:1rem 1.2rem;
-    border:1px solid rgba(236,219,189,.25);
-    border-radius:8px;
-    background:rgba(255,255,255,.02);
+  .sec-num{
+    font-size:.74rem;
+    font-weight:700;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    opacity:.72;
+    display:block;
+    margin-bottom:.35rem;
   }
-  .contact-box.full-span{
-    grid-column:1 / -1;
+  .sec-head h2{
+    font-size:clamp(1.95rem,3.6vw,3rem);
+    line-height:1.1;
   }
-  .contact-label{
-    font-family:'DM Sans',Arial,sans-serif;
-    font-size:.72rem;
+  .sec-sub{
+    max-width:440px;
+    font-size:.92rem;
+    color:var(--gold-dim);
+  }
+
+  /* 01 About & Gallery */
+  .about-layout{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:2.2rem;
+    align-items:start;
+    margin-bottom:2.2rem;
+  }
+  .about-lead{
+    font-family:'The Seasons','Cormorant Garamond',Georgia,serif;
+    font-size:clamp(1.3rem,2.1vw,1.7rem);
+    line-height:1.5;
+  }
+  .about-metrics{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1rem;
+  }
+  .metric-card{
+    background:rgba(56,8,14,.55);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:1.25rem;
+  }
+  .metric-card strong{
+    display:block;
+    font-family:'The Seasons','Cormorant Garamond',Georgia,serif;
+    font-size:1.85rem;
+    font-weight:400;
+    line-height:1.15;
+    margin-bottom:.2rem;
+  }
+  .metric-card span{font-size:.8rem;opacity:.78}
+
+  .gallery-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:1.1rem}
+  .gallery-slot{
+    border:1px solid var(--border-strong);
+    border-radius:14px;
+    overflow:hidden;
+    height:270px;
+  }
+  .gallery-slot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
+  .gallery-slot:hover img{transform:scale(1.04)}
+
+  /* 02 Committees Interactive Grid */
+  .committees-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:1.1rem;
+    margin-bottom:1.5rem;
+  }
+  .comm-tile{
+    background:rgba(56,8,14,.55);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:1.35rem .85rem 1.15rem;
+    text-align:center;
+    cursor:pointer;
+    transition:border-color .22s ease, background .22s ease, transform .18s ease;
+    outline:none;
+  }
+  .comm-tile:hover,.comm-tile:focus-visible{
+    border-color:var(--border-strong);
+    background:rgba(82,12,20,.72);
+    transform:translateY(-2px);
+  }
+  .comm-tile.active{
+    background:rgba(112,15,26,.78);
+    border-color:var(--gold);
+    box-shadow:0 10px 28px rgba(0,0,0,.4);
+  }
+  .comm-icon{
+    width:86px;height:86px;
+    margin:0 auto .65rem;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .comm-icon img{width:100%;height:100%;object-fit:contain;filter:url(#beige-uniform)}
+  .comm-tile.pna-item .comm-icon img{transform:scale(1.22);filter:url(#beige-uniform)}
+  .comm-tile.dday-item .comm-icon img{filter:url(#beige-solid-fill)}
+  .comm-tile h4{
+    font-family:'The Seasons','Cormorant Garamond',Georgia,serif;
+    font-size:1.05rem;
+    font-weight:400;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    margin-bottom:.25rem;
+  }
+  .comm-tap{
+    font-size:.66rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    opacity:.68;
+  }
+
+  /* Expanded Agenda Drawer */
+  .agenda-drawer{
+    background:rgba(56,8,14,.78);
+    border:1px solid var(--border-strong);
+    border-radius:18px;
+    padding:1.85rem 2rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:2rem;
+    transition:all .25s ease;
+  }
+  .agenda-drawer-left{max-width:780px}
+  .agenda-pill{
+    display:inline-block;
+    font-size:.68rem;
     font-weight:700;
     letter-spacing:.16em;
     text-transform:uppercase;
-    opacity:.8;
+    background:var(--gold);
+    color:#38080e;
+    padding:.22rem .65rem;
+    border-radius:999px;
+    margin-bottom:.65rem;
+  }
+  .agenda-drawer h3{
+    font-size:clamp(1.45rem,2.4vw,2rem);
     margin-bottom:.45rem;
   }
-  .contact-value{
-    font-size:clamp(1.08rem,1.7vw,1.32rem);
-    line-height:1.5;
+  .agenda-drawer p{
+    font-size:1rem;
+    color:var(--gold-dim);
+    line-height:1.55;
+  }
+  .agenda-drawer-cta{
+    background:var(--accent);
+    color:var(--gold);
+    border:1px solid var(--border-strong);
+    padding:.75rem 1.45rem;
+    border-radius:999px;
+    font-size:.76rem;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    text-decoration:none;
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .agenda-drawer-cta:hover{background:var(--accent-bright)}
+
+  /* 03 Registrations */
+  .reg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .reg-card{
+    background:rgba(56,8,14,.62);
+    border:1px solid var(--border-strong);
+    border-radius:18px;
+    padding:2rem 1.65rem;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    min-height:310px;
+    transition:border-color .22s ease, transform .18s ease;
+  }
+  .reg-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .reg-tag{
+    font-size:.7rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    opacity:.75;
+    margin-bottom:.35rem;
+  }
+  .reg-card h3{font-size:1.75rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:1.1rem}
+  .reg-price{
+    font-family:'The Seasons','Cormorant Garamond',Georgia,serif;
+    font-size:2.45rem;
+    line-height:1.15;
+    margin-bottom:1.4rem;
+  }
+  .reg-price-dual{
+    font-family:'The Seasons','Cormorant Garamond',Georgia,serif;
+    font-size:1.4rem;
+    line-height:1.45;
+    margin-bottom:1.4rem;
+  }
+  .reg-btn{
+    display:block;
+    text-align:center;
+    background:var(--accent);
+    border:1px solid var(--border-strong);
+    color:var(--gold);
+    text-decoration:none;
+    padding:.8rem 1rem;
+    border-radius:999px;
+    font-size:.76rem;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    transition:background .2s ease;
+  }
+  .reg-btn:hover{background:var(--accent-bright)}
+  .reg-note{
+    margin-top:1.35rem;
+    font-size:.76rem;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    opacity:.85;
+    text-align:center;
+  }
+
+  /* 04 Executive Council Messages */
+  .ec-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1.4rem;
+  }
+  .ec-card{
+    background:rgba(56,8,14,.55);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:2rem 1.85rem;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    transition:border-color .25s ease;
+  }
+  .ec-card:hover{border-color:var(--border-strong)}
+  .ec-card.featured{grid-column:1 / -1;background:rgba(68,10,16,.68)}
+  .ec-role{
+    font-size:.7rem;
+    font-weight:700;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    opacity:.75;
+    margin-bottom:.75rem;
+    padding-bottom:.65rem;
+    border-bottom:1px solid var(--border);
+  }
+  .ec-body p{
+    font-size:.94rem;
+    color:var(--gold-dim);
+    line-height:1.65;
+    margin-bottom:.95rem;
+  }
+  .ec-signoff{
+    margin-top:1.25rem;
+    padding-top:.9rem;
+    border-top:1px solid var(--border);
+    font-family:'The Seasons','Cormorant Garamond',Georgia,serif;
+    font-size:1.15rem;
+    line-height:1.35;
+  }
+
+  /* 05 Venue & Contact */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1.3rem;
+  }
+  .contact-card{
+    background:rgba(56,8,14,.6);
+    border:1px solid var(--border-strong);
+    border-radius:16px;
+    padding:1.6rem 1.5rem;
+  }
+  .contact-card .c-lbl{
+    font-size:.7rem;
+    font-weight:700;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    opacity:.74;
+    margin-bottom:.55rem;
+  }
+  .contact-card .c-val{
+    font-family:'The Seasons','Cormorant Garamond',Georgia,serif;
+    font-size:1.22rem;
+    line-height:1.45;
     overflow-wrap:anywhere;
   }
-  .contact-value a{
-    color:#ecdbbd;
+  .contact-card a{
+    color:var(--gold);
     text-decoration:none;
-    border-bottom:1px solid rgba(236,219,189,.5);
-    transition:color .2s ease, border-color .2s ease;
+    border-bottom:1px solid var(--border-strong);
   }
-  .contact-value a:hover{
-    color:#fff4df;
-    border-color:#fff4df;
-  }
-  .coord-list{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:.6rem 2.2rem;
-  }
-  .coord-item{
-    white-space:nowrap;
-  }
+  .contact-card a:hover{border-color:var(--gold)}
 
-  /* Executive Council Notes */
-  .ec-section-banner{margin-bottom:2.2rem}
-  .note-frame{
-    border:1px solid rgba(236,219,189,.45);
-    padding:3.2rem 2.5rem;
+  footer{
+    border-top:1px solid var(--border);
+    padding:2rem 5%;
     text-align:center;
-    background:rgba(255,255,255,.02);
-    transition:border-color .3s ease, opacity .7s ease;
+    font-size:.8rem;
+    opacity:.78;
   }
-  .note-frame + .note-frame{
-    margin-top:2.4rem;
-  }
-  .note-frame:hover{border-color:rgba(236,219,189,.75)}
-  .note-subheading{font-size:clamp(1.25rem,2.4vw,1.95rem);font-weight:400;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;line-height:1.25}
-  .note-frame .star-rule{max-width:520px;margin:0 auto 2rem}
-  .note-body{max-width:920px;margin:0 auto;font-size:clamp(1.05rem,1.85vw,1.42rem);line-height:1.6;font-weight:400;overflow-wrap:break-word;word-wrap:break-word}
-  .note-body p{margin-bottom:1.25rem}
-  .note-signoff{margin-top:2rem;font-size:clamp(1.08rem,1.8vw,1.4rem);line-height:1.45}
 
-  footer{text-align:center;padding:1.8rem 5%;border-top:1px solid rgba(236,219,189,.2);font-family:'DM Sans',Arial,sans-serif;font-size:.82rem;opacity:.85;line-height:1.5}
+  /* Fade-In Observer */
+  .fade-section{opacity:0;transform:translateY(12px);transition:opacity .65s ease, transform .65s ease}
+  .fade-section.is-visible{opacity:1;transform:none}
 
-  /* Tablet & Mobile Responsive */
-  @media(max-width:960px){
-    .reg-grid{grid-template-columns:1fr;gap:1.5rem}
-    .reg-card{min-height:auto;padding:1.8rem 1.3rem}
-    .committees-grid{grid-template-columns:repeat(2,1fr);gap:2rem 1rem}
-    .committee-item.center-last{grid-column:auto}
+  @media(max-width:1024px){
+    .hero-inner{grid-template-columns:1fr;gap:2rem}
+    .committees-grid{grid-template-columns:repeat(3,1fr)}
+    .about-layout{grid-template-columns:1fr}
+    .gallery-grid{grid-template-columns:1fr 1fr}
+    .gallery-slot:first-child{grid-column:1/-1}
     .contact-grid{grid-template-columns:1fr}
-    .contact-box.full-span{grid-column:auto}
   }
-  @media(max-width:600px){
-    header{padding:.55rem 4%}
-    .brand{font-size:1.35rem;gap:.5rem}
-    .brand-logo{height:58px}
-    .nav-btn{font-size:.9rem;padding:.38rem 1rem;letter-spacing:.06em}
-    section{padding:2.6rem 4%}
-    .hero-section{padding:.9rem 4% 1.6rem}
-    .hero-frame{padding:1.5rem .65rem 1.9rem}
-    .hero-logo{width:min(210px,58vw);margin:0 auto .5rem}
-    .dates{font-size:clamp(.62rem,3.15vw,.95rem);letter-spacing:.02em}
-    .venue{font-size:.7rem;letter-spacing:.14em}
-    .star-rule{margin:0 auto 1.8rem}
-    .committees-grid{grid-template-columns:repeat(2,1fr);gap:1.5rem .75rem}
-    .committee-icon-wrap{width:100px;height:100px}
-    .committee-item h4{font-size:.95rem}
-    .committee-agenda-card{padding:.8rem .7rem}
-    .gallery-grid{grid-template-columns:1fr;gap:1rem}
-    .gallery-slot,.gallery-slot.wide{height:220px}
-    .contact-frame{padding:1.6rem 1rem}
-    .coord-list{flex-direction:column;gap:.45rem}
-    .coord-item{white-space:normal}
-    .note-frame{padding:1.9rem 1.1rem}
-    .note-frame + .note-frame{margin-top:1.5rem}
-    .note-frame .star-rule{margin:0 auto 1.4rem}
-    .note-body p{margin-bottom:1rem}
-    .note-signoff{margin-top:1.5rem}
+  @media(max-width:760px){
+    nav.nav-links{display:none}
+    .reg-grid{grid-template-columns:1fr}
+    .ec-grid{grid-template-columns:1fr}
+    .agenda-drawer{flex-direction:column;align-items:flex-start;padding:1.4rem}
   }
-  @media(max-width:380px){
-    .brand{font-size:1.18rem;gap:.4rem}
-    .brand-logo{height:48px}
-    .nav-btn{font-size:.82rem;padding:.34rem .85rem}
-    .dates{font-size:.58rem;letter-spacing:.01em}
-    .note-frame{padding:1.6rem .85rem}
+  @media(max-width:560px){
+    header{padding:.65rem 4%}
+    .brand{font-size:1.25rem;gap:.5rem}
+    .brand img{height:42px}
+    .brand-tag{display:none}
+    .nav-cta{padding:.48rem 1rem;font-size:.74rem}
+    .hero{padding:2.6rem 4% 2.5rem;min-height:auto}
+    section{padding:3.4rem 4%}
+    .sec-head{flex-direction:column;align-items:flex-start;gap:.6rem}
+    .committees-grid{grid-template-columns:repeat(2,1fr);gap:.8rem}
+    .comm-icon{width:70px;height:70px}
+    .gallery-grid{grid-template-columns:1fr}
+    .gallery-slot{height:210px}
+    .ec-card{padding:1.5rem 1.25rem}
   }
 </style>
 </head>
@@ -410,7 +707,6 @@
 
 <svg width="0" height="0" style="position:absolute">
   <defs>
-    <!-- Uniform #ecdbbd beige + strong alpha clamp so semi-transparent pixels lock to solid #ecdbbd -->
     <filter id="beige-uniform" color-interpolation-filters="sRGB">
       <feColorMatrix type="matrix" values="
         0 0 0 0 0.925
@@ -421,7 +717,6 @@
         <feFuncA type="gamma" amplitude="1" exponent="0.12" offset="0" />
       </feComponentTransfer>
     </filter>
-    <!-- Solid filled #ecdbbd silhouette filter for dday.png -->
     <filter id="beige-solid-fill" color-interpolation-filters="sRGB">
       <feColorMatrix type="matrix" values="
         0 0 0 0 0.925
@@ -437,380 +732,426 @@
 
 <header>
   <a href="#" class="brand">
-    <img class="brand-logo" src="pmun.png" alt="PMUN">
+    <img src="pmun.png" alt="PMUN">
     <span>PMUN VI</span>
+    <span class="brand-tag">Legacy Edition</span>
   </a>
-  <a href="#registrations" class="nav-btn">Register</a>
+  <nav class="nav-links">
+    <a href="#about">About</a>
+    <a href="#committees">Committees</a>
+    <a href="#registrations">Registrations</a>
+    <a href="#executive-council">Executive Council</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a href="#registrations" class="nav-cta">Register Now</a>
 </header>
 
-<section class="hero-section">
-  <div class="hero-frame">
-    <img class="hero-logo" src="pmun.png" alt="PMUN VI">
-    <h1>Potohar Model United Nations VI</h1>
-    <p class="motto">Sic . Magna . Manent</p>
-    <div class="divider"><span>&#10022;</span></div>
-    <div class="dates">J A N U A R Y &nbsp; 1 5 | 1 6 | 1 7<sup>TH</sup>, &nbsp; 2 0 2 7</div>
-    <div class="venue">BCP POTOHAR CAMPUS, ISLAMABAD</div>
-  </div>
-</section>
+<div class="hero">
+  <video class="hero-video" src="video.mp4" autoplay muted loop playsinline></video>
+  <div class="hero-overlay"></div>
 
-<section id="registrations" class="fade-section">
-  <h2 class="reg-heading">REGISTRATIONS</h2>
-
-  <div class="reg-grid">
-    <div class="reg-card">
-      <div>
-        <h3>PRIVATE DELEGATE</h3>
-        <p class="reg-sub">INDIVIDUAL ENTRY</p>
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> Sixth Edition &bull; BCP Potohar Campus</div>
+      <h1>Potohar Model United Nations VI</h1>
+      <p class="hero-motto">Sic . Magna . Manent</p>
+      <p class="hero-desc">Three days of diplomacy, rigorous debate, and leadership at Islamabad's flagship Model UN—returning for its Legacy Edition.</p>
+      <div class="hero-actions">
+        <a href="#registrations" class="btn-primary">Register for PMUN '27</a>
+        <a href="#committees" class="btn-secondary">Explore Committees</a>
       </div>
-      <div class="reg-price">PKR 4,500</div>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfezzZO2ApiZQcZ4sKSFeMtn241mvVl6DMwme162IVebQhroA/viewform?usp=publish-editor&urp=gmail_link" target="_blank" rel="noopener noreferrer" class="reg-btn">APPLY AS PRIVATE DELEGATE</a>
+      <div class="hero-meta">
+        <div>
+          <div class="meta-label">Dates</div>
+          <div class="meta-val">January 15 – 17, 2027</div>
+        </div>
+        <div>
+          <div class="meta-label">Venue</div>
+          <div class="meta-val">BCP Potohar Campus, Islamabad</div>
+        </div>
+      </div>
     </div>
 
-    <div class="reg-card">
-      <div>
-        <h3>DELEGATION</h3>
-        <p class="reg-sub">INSTITUTIONAL &amp; TEAM</p>
+    <div class="hero-panel">
+      <div class="panel-kicker">Countdown to Opening Ceremony</div>
+      <div class="countdown-grid" id="countdown">
+        <div class="cd-box"><span class="cd-num" id="cd-days">00</span><span class="cd-lbl">Days</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-hours">00</span><span class="cd-lbl">Hours</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-mins">00</span><span class="cd-lbl">Mins</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-secs">00</span><span class="cd-lbl">Secs</span></div>
       </div>
-      <div class="reg-price-dual">
-        <span>DELEGATION: PKR 5,000</span>
-        <span>DELEGATE: PKR 4,500</span>
+      <div class="panel-stats">
+        <div class="stat-pill"><strong>10</strong><span>Committees &amp; Forums</span></div>
+        <div class="stat-pill"><strong>3 Days</strong><span>Of Debate &amp; Socials</span></div>
+        <div class="stat-pill"><strong>1,500+</strong><span>Twin Cities Alumni</span></div>
+        <div class="stat-pill"><strong>Dec 25</strong><span>Early Bird Deadline</span></div>
       </div>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6wdZ_wZrCVDvYSoVafSd_JecAvzqluP2RiqT7qZUVjej3aQ/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="reg-btn">REGISTER A DELEGATION</a>
-    </div>
-
-    <div class="reg-card">
-      <div>
-        <h3>OBSERVER</h3>
-        <p class="reg-sub">LIMITED PASSES AVAILABLE</p>
-      </div>
-      <div class="reg-price">PKR 5,000</div>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSerVF7T37YuZ5S_JJN_k7l5KUH0gZARAUiKoYj9EHQWkf8QrA/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="reg-btn">APPLY AS OBSERVER</a>
     </div>
   </div>
+</div>
 
-  <p class="reg-footnote">EARLY BIRD DEADLINE: 25TH DECEMBER, 2026 &#10022; OBSERVER PASSES ARE LIMITED &#10022; DELEGATIONS ALLOCATED FIRST COME, FIRST SERVED</p>
-</section>
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Diplomacy</span>
+    <span>Debate</span>
+    <span>Leadership</span>
+    <span>Resolution</span>
+    <span>Negotiation</span>
+    <span>Global Affairs</span>
+    <span>Sic Magna Manent</span>
+    <span>Diplomacy</span>
+    <span>Debate</span>
+    <span>Leadership</span>
+    <span>Resolution</span>
+    <span>Negotiation</span>
+    <span>Global Affairs</span>
+    <span>Sic Magna Manent</span>
+  </div>
+</div>
 
+<!-- 01 ABOUT -->
 <section id="about" class="fade-section">
-  <h2 class="section-title">About Potohar Model United Nations</h2>
-  <p class="about-text">Founded in 2021, PMUN has grown across five editions into a flagship institution of the Twin Cities, uniting 1,500+ attendees from across Pakistan for rigorous, well-chaired debate. Beyond committee rooms, our hallmark Concert, Qawali Night, and Formal Dinner—having hosted artists like Maanu, Abdul Hannan, and Hassan Raheem—make PMUN a cultural highlight of the season. Returning for its Legacy Edition (PMUN ’27), the conference offers partners meaningful on-ground engagement alongside a digital reach of 3,000+ followers and 300,000+ views.</p>
+  <div class="sec-head">
+    <div>
+      <span class="sec-num">01 &bull; About</span>
+      <h2>The Legacy Edition</h2>
+    </div>
+    <p class="sec-sub">Founded in 2021, PMUN has grown across five editions into a flagship institution of the Twin Cities.</p>
+  </div>
+
+  <div class="about-layout">
+    <p class="about-lead">Uniting 1,500+ attendees from across Pakistan for rigorous, well-chaired debate. Beyond committee rooms, our hallmark Concert, Qawali Night, and Formal Dinner—having hosted artists like Maanu, Abdul Hannan, and Hassan Raheem—make PMUN a cultural highlight of the season.</p>
+    <div class="about-metrics">
+      <div class="metric-card"><strong>1,500+</strong><span>Delegates across 5 editions</span></div>
+      <div class="metric-card"><strong>300,000+</strong><span>Digital views &amp; reach</span></div>
+      <div class="metric-card"><strong>3,000+</strong><span>Community followers</span></div>
+      <div class="metric-card"><strong>Est. 2021</strong><span>Flagship Twin Cities MUN</span></div>
+    </div>
+  </div>
+
   <div class="gallery-grid">
-    <div class="gallery-slot wide"><img src="img1.JPG" alt="PMUN Event 1"></div>
+    <div class="gallery-slot"><img src="img1.JPG" alt="PMUN Event 1"></div>
     <div class="gallery-slot"><img src="img2.JPG" alt="PMUN Event 2"></div>
     <div class="gallery-slot"><img src="img3.JPG" alt="PMUN Event 3"></div>
   </div>
 </section>
 
+<!-- 02 COMMITTEES -->
 <section id="committees" class="fade-section">
-  <h2 class="star-heading">COMMITTEES</h2>
-  <div class="star-rule">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
+  <div class="sec-head">
+    <div>
+      <span class="sec-num">02 &bull; Committees</span>
+      <h2>Ten Forums of Debate</h2>
+    </div>
+    <p class="sec-sub">Select any committee below to view its official agenda for PMUN '27.</p>
   </div>
-  <div class="committees-grid">
-    <!-- 1. UNSC -->
-    <div class="committee-item" role="button" tabindex="0" aria-expanded="false">
-      <div class="committee-icon-wrap"><img src="unsc.png" alt="UNSC"></div>
+
+  <div class="committees-grid" id="committee-list">
+    <div class="comm-tile active" role="button" tabindex="0"
+         data-name="UNSC (Round Table)"
+         data-badge=""
+         data-agenda="The Weaponisation of Outer Space and the Threat of an Orbital Arms Race">
+      <div class="comm-icon"><img src="unsc.png" alt="UNSC"></div>
       <h4>UNSC (Round Table)</h4>
-      <div class="committee-hint">Click for Agenda</div>
-      <div class="committee-agenda-card">
-        <p><strong>Agenda:</strong> The Weaponisation of Outer Space and the Threat of an Orbital Arms Race</p>
-      </div>
+      <div class="comm-tap">View Agenda</div>
     </div>
 
-    <!-- 2. UNHRC -->
-    <div class="committee-item" role="button" tabindex="0" aria-expanded="false">
-      <div class="committee-icon-wrap"><img src="unhrc.png" alt="UNHRC"></div>
+    <div class="comm-tile" role="button" tabindex="0"
+         data-name="UNHRC"
+         data-badge=""
+         data-agenda="Addressing Algorithmic Exploitation, Digital Manipulation, and the Commercialisation of Children's Personal Data in the Digital Age.">
+      <div class="comm-icon"><img src="unhrc.png" alt="UNHRC"></div>
       <h4>UNHRC</h4>
-      <div class="committee-hint">Click for Agenda</div>
-      <div class="committee-agenda-card">
-        <p><strong>Agenda:</strong> Addressing Algorithmic Exploitation, Digital Manipulation, and the Commercialisation of Children's Personal Data in the Digital Age.</p>
-      </div>
+      <div class="comm-tap">View Agenda</div>
     </div>
 
-    <!-- 3. UNCSW -->
-    <div class="committee-item" role="button" tabindex="0" aria-expanded="false">
-      <div class="committee-icon-wrap"><img src="uncsw.png" alt="UNCSW"></div>
+    <div class="comm-tile" role="button" tabindex="0"
+         data-name="UNCSW"
+         data-badge=""
+         data-agenda="Addressing Gender-Based Economic Discrimination through the Regulation of Gender-Based Price Disparities ('Pink Tax')">
+      <div class="comm-icon"><img src="uncsw.png" alt="UNCSW"></div>
       <h4>UNCSW</h4>
-      <div class="committee-hint">Click for Agenda</div>
-      <div class="committee-agenda-card">
-        <p><strong>Agenda:</strong> Addressing Gender-Based Economic Discrimination through the Regulation of Gender-Based Price Disparities ('Pink Tax')</p>
-      </div>
+      <div class="comm-tap">View Agenda</div>
     </div>
 
-    <!-- 4. UN Legal -->
-    <div class="committee-item" role="button" tabindex="0" aria-expanded="false">
-      <div class="committee-icon-wrap"><img src="unlegal.png" alt="UN Legal"></div>
+    <div class="comm-tile" role="button" tabindex="0"
+         data-name="UN Legal"
+         data-badge=""
+         data-agenda="Examining the Immunity of Heads of State in the Prosecution of International Crimes">
+      <div class="comm-icon"><img src="unlegal.png" alt="UN Legal"></div>
       <h4>UN Legal</h4>
-      <div class="committee-hint">Click for Agenda</div>
-      <div class="committee-agenda-card">
-        <p><strong>Agenda:</strong> Examining the Immunity of Heads of State in the Prosecution of International Crimes</p>
-      </div>
+      <div class="comm-tap">View Agenda</div>
     </div>
 
-    <!-- 5. DISEC -->
-    <div class="committee-item" role="button" tabindex="0" aria-expanded="false">
-      <div class="committee-icon-wrap"><img src="disec.png" alt="DISEC"></div>
+    <div class="comm-tile" role="button" tabindex="0"
+         data-name="DISEC"
+         data-badge=""
+         data-agenda="Preventing State Sponsored Cyber Attacks On Critical Infrastructure and Strengthening International Norms Of Responsible State Behavior In Cyber Space">
+      <div class="comm-icon"><img src="disec.png" alt="DISEC"></div>
       <h4>DISEC</h4>
-      <div class="committee-hint">Click for Agenda</div>
-      <div class="committee-agenda-card">
-        <p><strong>Agenda:</strong> Preventing State Sponsored Cyber Attacks On Critical Infrastructure and Strengthening International Norms Of Responsible State Behavior In Cyber Space</p>
-      </div>
+      <div class="comm-tap">View Agenda</div>
     </div>
 
-    <!-- 6. SPECPOL -->
-    <div class="committee-item" role="button" tabindex="0" aria-expanded="false">
-      <div class="committee-icon-wrap"><img src="sepcol.png" alt="SPECPOL"></div>
+    <div class="comm-tile" role="button" tabindex="0"
+         data-name="SPECPOL"
+         data-badge=""
+         data-agenda="The Question of Political Sovereignty over Disputed Maritime Territories and Uninhabited Islands.">
+      <div class="comm-icon"><img src="sepcol.png" alt="SPECPOL"></div>
       <h4>SPECPOL</h4>
-      <div class="committee-hint">Click for Agenda</div>
-      <div class="committee-agenda-card">
-        <p><strong>Agenda:</strong> The Question of Political Sovereignty over Disputed Maritime Territories and Uninhabited Islands.</p>
-      </div>
+      <div class="comm-tap">View Agenda</div>
     </div>
 
-    <!-- 7. PNA -->
-    <div class="committee-item pna-item" role="button" tabindex="0" aria-expanded="false">
-      <div class="committee-icon-wrap"><img src="pna.png" alt="PNA"></div>
+    <div class="comm-tile pna-item" role="button" tabindex="0"
+         data-name="PNA"
+         data-badge=""
+         data-agenda="Re-evaluating Pakistan's Prevention of Electronic Crimes Act (PECA): Balancing Digital Accountability, Freedom of Expression, and State Regulation of Online Spaces.">
+      <div class="comm-icon"><img src="pna.png" alt="PNA"></div>
       <h4>PNA</h4>
-      <div class="committee-hint">Click for Agenda</div>
-      <div class="committee-agenda-card">
-        <p><strong>Agenda:</strong> Re-evaluating Pakistan's Prevention of Electronic Crimes Act (PECA): Balancing Digital Accountability, Freedom of Expression, and State Regulation of Online Spaces.</p>
-      </div>
+      <div class="comm-tap">View Agenda</div>
     </div>
 
-    <!-- 8. ICAC -->
-    <div class="committee-item" role="button" tabindex="0" aria-expanded="false">
-      <div class="committee-icon-wrap"><img src="icac.png" alt="ICAC"></div>
+    <div class="comm-tile" role="button" tabindex="0"
+         data-name="ICAC"
+         data-badge=""
+         data-agenda="ICAC Open Agenda">
+      <div class="comm-icon"><img src="icac.png" alt="ICAC"></div>
       <h4>ICAC</h4>
-      <div class="committee-hint">Click for Agenda</div>
-      <div class="committee-agenda-card">
-        <p><strong>Agenda:</strong> ICAC Open Agenda</p>
-      </div>
+      <div class="comm-tap">View Agenda</div>
     </div>
 
-    <!-- 9. SOCHUM -->
-    <div class="committee-item" role="button" tabindex="0" aria-expanded="false">
-      <div class="committee-icon-wrap"><img src="sochum.png" alt="SOCHUM"></div>
+    <div class="comm-tile" role="button" tabindex="0"
+         data-name="SOCHUM (Junior)"
+         data-badge=""
+         data-agenda="Ensuring Equal Opportunities for Children with Disabilities">
+      <div class="comm-icon"><img src="sochum.png" alt="SOCHUM"></div>
       <h4>SOCHUM (Junior)</h4>
-      <div class="committee-hint">Click for Agenda</div>
-      <div class="committee-agenda-card">
-        <p><strong>Agenda:</strong> Ensuring Equal Opportunities for Children with Disabilities</p>
-      </div>
+      <div class="comm-tap">View Agenda</div>
     </div>
 
-    <!-- 10. DOOMSDAY -->
-    <div class="committee-item center-last dday-item" role="button" tabindex="0" aria-expanded="false">
-      <div class="committee-icon-wrap"><img src="dday.png" alt="Doomsday"></div>
+    <div class="comm-tile dday-item" role="button" tabindex="0"
+         data-name="DOOMSDAY"
+         data-badge="Specialised"
+         data-agenda="Doomsday Open Agenda">
+      <div class="comm-icon"><img src="dday.png" alt="Doomsday"></div>
       <h4>DOOMSDAY</h4>
-      <div class="committee-hint">Click for Agenda</div>
-      <div class="committee-agenda-card">
-        <span class="agenda-badge">Specialised</span>
-        <p><strong>Agenda:</strong> Doomsday Open Agenda</p>
-      </div>
+      <div class="comm-tap">View Agenda</div>
     </div>
+  </div>
+
+  <div class="agenda-drawer" id="agenda-drawer">
+    <div class="agenda-drawer-left">
+      <span class="agenda-pill" id="drawer-badge" style="display:none"></span>
+      <h3 id="drawer-title">UNSC (Round Table)</h3>
+      <p id="drawer-agenda"><strong>Agenda:</strong> The Weaponisation of Outer Space and the Threat of an Orbital Arms Race</p>
+    </div>
+    <a href="#registrations" class="agenda-drawer-cta">Apply for Committee</a>
   </div>
 </section>
 
-<!-- Contact Info Segment Below Committees -->
-<section id="contact" class="contact-section fade-section">
-  <div class="contact-frame">
-    <h2 class="star-heading">CONTACT</h2>
-    <div class="star-rule">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
+<!-- 03 REGISTRATIONS -->
+<section id="registrations" class="fade-section">
+  <div class="sec-head">
+    <div>
+      <span class="sec-num">03 &bull; Registrations</span>
+      <h2>Secure Your Seat</h2>
     </div>
-    <div class="contact-grid">
-      <div class="contact-box">
-        <div class="contact-label">Email</div>
-        <div class="contact-value"><a href="mailto:pmun.potohar@gmail.com">pmun.potohar@gmail.com</a></div>
+    <p class="sec-sub">Early Bird Deadline: 25th December, 2026. Delegations allocated first come, first served.</p>
+  </div>
+
+  <div class="reg-grid">
+    <div class="reg-card">
+      <div>
+        <div class="reg-tag">Individual Entry</div>
+        <h3>Private Delegate</h3>
       </div>
-      <div class="contact-box">
-        <div class="contact-label">Campus Address</div>
-        <div class="contact-value">Khasra # 2846, Model Town Humak, Swan Camp, Main GT Road (N-5), Islamabad</div>
+      <div class="reg-price">PKR 4,500</div>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfezzZO2ApiZQcZ4sKSFeMtn241mvVl6DMwme162IVebQhroA/viewform?usp=publish-editor&urp=gmail_link" target="_blank" rel="noopener noreferrer" class="reg-btn">Apply as Private Delegate</a>
+    </div>
+
+    <div class="reg-card">
+      <div>
+        <div class="reg-tag">Institutional &amp; Team</div>
+        <h3>Delegation</h3>
       </div>
-      <div class="contact-box full-span">
-        <div class="contact-label">ACE Coordinators</div>
-        <div class="contact-value coord-list">
-          <span class="coord-item">Alina Ejaz &mdash; <a href="tel:+923335993313">+92 333 5993313</a></span>
-          <span class="coord-item">Maria Amir &mdash; <a href="tel:+923305894346">+92 330 5894346</a></span>
+      <div class="reg-price-dual">
+        <div>Delegation: PKR 5,000</div>
+        <div>Delegate: PKR 4,500</div>
+      </div>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6wdZ_wZrCVDvYSoVafSd_JecAvzqluP2RiqT7qZUVjej3aQ/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="reg-btn">Register a Delegation</a>
+    </div>
+
+    <div class="reg-card">
+      <div>
+        <div class="reg-tag">Limited Passes Available</div>
+        <h3>Observer</h3>
+      </div>
+      <div class="reg-price">PKR 5,000</div>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSerVF7T37YuZ5S_JJN_k7l5KUH0gZARAUiKoYj9EHQWkf8QrA/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="reg-btn">Apply as Observer</a>
+    </div>
+  </div>
+
+  <p class="reg-note">Early Bird Deadline: 25th December, 2026 &bull; Observer passes are limited &bull; Delegations allocated first come, first served</p>
+</section>
+
+<!-- 04 EXECUTIVE COUNCIL -->
+<section id="executive-council">
+  <div class="sec-head fade-section">
+    <div>
+      <span class="sec-num">04 &bull; Executive Council</span>
+      <h2>Messages from the Secretariat</h2>
+    </div>
+    <p class="sec-sub">Meet the Executive Council shaping PMUN '27 from the first briefing to the final gavel.</p>
+  </div>
+
+  <div class="ec-grid">
+    <!-- 1. President -->
+    <article class="ec-card featured fade-section">
+      <div>
+        <div class="ec-role">President's Note</div>
+        <div class="ec-body">
+          <p>Hello delegates, your president for PMUN '27 this side.</p>
+          <p>Unlike people who dodge committee sessions, I genuinely live for the floor (my friends beg me to come out once). Give me a heated agenda and a controversial country, and it's done. Though of course after the sessions you'll find me right next to the stage.</p>
+          <p>Here's the thing I want every single one of you to know before you step through those gates: once you enter a MUN, you enter a completely different world. It's a world that calls for all-night efforts and gives you lifetime friendships; a world that, once it pulls you in, you genuinely may not want to leave. And my goal for this PMUN is exactly that, to make it a conference that pulls you into that exact magic so you can walk away with stories you won't stop talking about. We're here to make PMUN the undisputed best in the Twin Cities; especially this edition.</p>
+          <p>So bring on your energy and trust me we are more than ready for it. Good luck!</p>
         </div>
       </div>
-    </div>
+      <div class="ec-signoff">Aman Shahzad<br>President, PMUN'27</div>
+    </article>
+
+    <!-- 2. Secretary General -->
+    <article class="ec-card fade-section">
+      <div>
+        <div class="ec-role">Secretary-General's Note</div>
+        <div class="ec-body">
+          <p>It is with immense pride that I welcome you to the sixth edition of Potohar Model United Nations — The Legacy Edition. My journey with MUN began much like yours, as a delegate eager to prove myself yet uncertain of what lay ahead. Beyond the awards and positions, MUN has given me friendships I cherish, experiences that have shaped me, and the confidence to become who I am today. This year, we aspire not only to uphold our legacy but to redefine what it can become.</p>
+          <p>To every delegate, I encourage you to embrace uncertainty, speak with conviction, and listen with intent. Measure your experience not merely by the accolades you earn, but by the perspectives you gain and the person you become.</p>
+          <p>On behalf of my Executive Council, I look forward to welcoming you to PMUN ’27. The legacy is no longer just ours to uphold; it is yours to shape. May the odds be in your favour,</p>
+        </div>
+      </div>
+      <div class="ec-signoff">Rameen Irfan<br>Secretary-General, PMUN'27</div>
+    </article>
+
+    <!-- 3. Director General -->
+    <article class="ec-card fade-section">
+      <div>
+        <div class="ec-role">Director General's Note</div>
+        <div class="ec-body">
+          <p>If you’re reading this, you’re either gauging how chaotic this conference will be, or you’re my mom checking if my name is spelled right. (Hi, Mom. It is.)</p>
+          <p>You might know me from that absolute bomb intro reel, trying to look mildly responsible as Head Boy, or serving as USG for Pandora—an unforgettable masterpiece that set the gold standard for flawless execution (no further questions). Now, I’m your Director General for PMUN '27.</p>
+          <p>In a world where it’s easy to stay in your own bubble, creating a space where people actually connect and build real friendships matters. When you look for the good in others, it’s amazing what you can pull off together. Bring your best energy—we’re making this weekend one to remember.</p>
+        </div>
+      </div>
+      <div class="ec-signoff">Yousuf Jawwad<br>Director General, PMUN'27</div>
+    </article>
+
+    <!-- 4. Chief of Staff (Taha Mahmood) -->
+    <article class="ec-card fade-section">
+      <div>
+        <div class="ec-role">Chief of Staff's Note</div>
+        <div class="ec-body">
+          <p>There's a rumour about me. It's mostly true. Wherever things go slightly off script, a missing certificate, a chair that's 20 minutes late, a committee room that's somehow louder than it should be, I've usually been nearby. I'm not always the cause. I'm always convicted.</p>
+          <p>So naturally, PMUN made me Chief of Staff. Which means I'm now the person who has to stop it. Run the schedule. Keep the secretariat on time. Be responsible, be composed, be seen being composed. I'm told this is called growth.</p>
+          <p>Planning happens to be my speciality. Give me an afternoon and you'll get a tracker, a timeline, a colour coded schedule and a backup schedule for the schedule. Following them is a separate skill, and I'm still working on that one. I do my best work at 2 a.m. the night before a deadline, mostly because that's when I start.</p>
+          <p>But if you need something, anything, at any hour, I'm there. No question is too small, no panic too dramatic. If you can't find me, check the nearest chai stall. Honestly, I'm not too stressed about any of it. Things will go wrong, they always do, and somehow it always works out.</p>
+        </div>
+      </div>
+      <div class="ec-signoff">Taha Mahmood<br>Chief of Staff, PMUN'27</div>
+    </article>
+
+    <!-- 5. Chief of Staff (Roohi Fuwad) -->
+    <article class="ec-card fade-section">
+      <div>
+        <div class="ec-role">Chief of Staff's Note</div>
+        <div class="ec-body">
+          <p>It is with absolute honor that I welcome you to the Legacy Edition of Potohar Model United Nations as your Chief of Staff. Yes, you’re probably hearing my name for the first time, and I’m way past explaining it, but I promise you'll remember it. Being known as the ultimate mix of nice and scary with a reputation for always getting things done landed me right here. As President of Event Management as well, I thrive in the chaos of execution: the tight timelines, the last-minute saves, and turning ambitious ideas into reality. It’s exhausting, and honestly? I wouldn’t trade it for anything.</p>
+          <p>Getting PMUN’27 off the ground took everything from random late-night calls and being awoken by the EC to staying late in college, negotiating with the admin, keeping the host team on their toes, and surviving more plot twists than anyone signed up for. Every last-minute fix comes down to one thing: making sure you walk into the best conference in the twin cities, running effortlessly from start to finish.</p>
+          <p>Whether this is your first MUN or your tenth, consider me completely in your corner. If you’re confused, stressed, lost on campus, or need anything sorted during or after the conference, come find me, I’m always available and genuinely happy to help. Show up prepared, bring your best arguments, and make every session count. I’ll be around making sure everything runs like clockwork. Here’s to a conference that’s sharp, unforgettable, and completely iconic. Good luck!</p>
+        </div>
+      </div>
+      <div class="ec-signoff">Roohi Fuwad<br>Chief of Staff, PMUN'27</div>
+    </article>
+
+    <!-- 6. Under Secretary-General (Mahad Bilal) -->
+    <article class="ec-card fade-section">
+      <div>
+        <div class="ec-role">Under Secretary-General's Note</div>
+        <div class="ec-body">
+          <p>If you’ve ever seen a debater lose an argument and still walk out convinced they won ( lost the award btw ) , you’ll probably understand why I love the world of debates.</p>
+          <p>Debating has taught me that confidence, curiosity, and the ability to think on your feet can take you a long way , even when your entire argument is hanging by a thread. But beyond the speeches, awards, and diplomatic chaos, MUN has always been about something much bigger: the people, the perspectives, and the memories we take home.</p>
+          <p>To our delegates, don’t just come to win a committee. Come to make your voice heard and meet people who might just become your favourite memories of this conference. Bring your arguments, ambition, and a little humour. Leave the hesitation at the door ( LITERALLY ). Let’s make this edition of Potohar Model United Nations something worth arguing about long after it ends.</p>
+        </div>
+      </div>
+      <div class="ec-signoff">Mahad Bilal<br>Under Secretary-General, PMUN'27</div>
+    </article>
+
+    <!-- 7. Under Secretary-General (Zara Reza) -->
+    <article class="ec-card fade-section">
+      <div>
+        <div class="ec-role">Under Secretary-General's Note</div>
+        <div class="ec-body">
+          <p>Between dodging Academic deadlines, spending the last six years treating Debates like an actual sport, and surviving the logistics of running entire events from scratch, resting clearly isn't in my vocabulary. So naturally, stepping in as your Under Secretary General for PMUN’27 felt like the next logical side quest.</p>
+          <p>If you need to find me, best of luck!! Because miss cant-sit-still quite literally has never stayed in the same spot for more than a minute. In all seriousness though, please don't hesitate to reach out to me for any queries or concerns (whenever you do find me).</p>
+          <p>Putting this conference together took 7 mental break downs, approximately 23 panic attacks and a medically concerning amount of caffeine all so you get a weekend that feels electric. Hope you all make the quality of debate this year worth it! Best of luck kids.</p>
+        </div>
+      </div>
+      <div class="ec-signoff">Zara Reza<br>Under Secretary-General, PMUN'27</div>
+    </article>
+
+    <!-- 8. Assistant Director General (Abdul Wasay) -->
+    <article class="ec-card fade-section">
+      <div>
+        <div class="ec-role">Assistant Director General's Note</div>
+        <div class="ec-body">
+          <p>Good Morning, Good evening and especially a good night to all the delegates reading this, this is one half of your Assistant Director Generals, Abdul Wasay here.</p>
+          <p>You may recognise me from last year’s PMUN, rushing in between committee rooms, serving trays of tea and breakfast for the chairs. But be rest assured, the journey from Chai Wala to ADG has not been an easy one, and truly broke me down; only to be rebuilt in a more humble mold. The heritage of PMUN is not unbeknownst to me, as I have closely observed the evolution of the MUN circuit and seen how PMUN has grown alongside it, becoming one of the flagship MUNs of the twin cities, and make no mistake, I have worked relentlessly to ensure that PMUN becomes THE model UN to attend in the circuit.</p>
+          <p>The burden we carry on our shoulders, and the Legacy we must reinforce is often times daunting, but being reminded of the legacy of those who came before me is comforting when the pressure gets too much. I hope to see all of you, placards in hand, ready to leave it all on the debate room floor. And please, never feel too intimidated to reach out to me regarding any questions, queries or complaints (I will be taking them personally). Finally, remember to have a good time, and best of luck!</p>
+        </div>
+      </div>
+      <div class="ec-signoff">Abdul Wasay<br>Assistant Director General, PMUN'27</div>
+    </article>
+
+    <!-- 9. Assistant Director General (Syed Saad Ali) -->
+    <article class="ec-card fade-section">
+      <div>
+        <div class="ec-role">Assistant Director General's Note</div>
+        <div class="ec-body">
+          <p>After countless sleepless nights, back to back meetings and peak physical and mental exhaustion, i couldnt be happier to finally present to you our PMUN Edition VI.</p>
+          <p>For us, PMUN is not just debate. It is an opportunity to observe talent, polish your speaking skills and in some cases, explore a side of yourself you have never met before and this year, we have aimed to give you exactly that.</p>
+          <p>If you ever have any "point of parliamentary inquery" you can find me in the nearest ongoing arguement over geopolitics. With my favourite moto of 'debate over everything else' u can count on me to ensure no points of order are raised in any of our committees. This event has truly been memorable to host, and i couldnt be more honoured to be welcoming you all. Best of luck delegates!</p>
+        </div>
+      </div>
+      <div class="ec-signoff">Syed Saad Ali<br>Assistant Director General, PMUN'27</div>
+    </article>
   </div>
 </section>
 
-<section id="presidents-note">
-  <div class="ec-section-banner fade-section">
-    <h2 class="star-heading">MESSAGES FROM THE EXECUTIVE COUNCIL</h2>
-    <div class="star-rule">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
+<!-- 05 VENUE & CONTACT -->
+<section id="contact" class="fade-section">
+  <div class="sec-head">
+    <div>
+      <span class="sec-num">05 &bull; Contact &amp; Venue</span>
+      <h2>Get in Touch</h2>
     </div>
+    <p class="sec-sub">Reach out to our Secretariat or ACE Coordinators for delegate and delegation inquiries.</p>
   </div>
 
-  <!-- 1. President -->
-  <div class="note-frame fade-section">
-    <h3 class="note-subheading">PRESIDENT'S NOTE</h3>
-    <div class="star-rule">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="c-lbl">Official Email</div>
+      <div class="c-val"><a href="mailto:pmun.potohar@gmail.com">pmun.potohar@gmail.com</a></div>
     </div>
-    <div class="note-body">
-      <p>Hello delegates, your president for PMUN '27 this side.</p>
-      <p>Unlike people who dodge committee sessions, I genuinely live for the floor (my friends beg me to come out once). Give me a heated agenda and a controversial country, and it's done. Though of course after the sessions you'll find me right next to the stage.</p>
-      <p>Here's the thing I want every single one of you to know before you step through those gates: once you enter a MUN, you enter a completely different world. It's a world that calls for all-night efforts and gives you lifetime friendships; a world that, once it pulls you in, you genuinely may not want to leave. And my goal for this PMUN is exactly that, to make it a conference that pulls you into that exact magic so you can walk away with stories you won't stop talking about.<br>We're here to make PMUN the undisputed best in the Twin Cities; especially this edition.</p>
-      <p>So bring on your energy and trust me we are more than ready for it.<br>Good luck!</p>
-      <div class="note-signoff">
-        Aman Shahzad<br>
-        President, PMUN'27
-      </div>
-    </div>
-  </div>
 
-  <!-- 2. Secretary General -->
-  <div class="note-frame fade-section">
-    <h3 class="note-subheading">SECRETARY-GENERAL'S NOTE</h3>
-    <div class="star-rule">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
-    </div>
-    <div class="note-body">
-      <p>It is with immense pride that I welcome you to the sixth edition of Potohar Model United Nations — The Legacy Edition.<br>
-      My journey with MUN began much like yours, as a delegate eager to prove myself yet uncertain of what lay ahead. Beyond the awards and positions, MUN has given me friendships I cherish, experiences that have shaped me, and the confidence to become who I am today.<br>
-      This year, we aspire not only to uphold our legacy but to redefine what it can become.</p>
-      <p>To every delegate, I encourage you to embrace uncertainty, speak with conviction, and listen with intent. Measure your experience not merely by the accolades you earn, but by the perspectives you gain and the person you become.</p>
-      <p>On behalf of my Executive Council, I look forward to welcoming you to PMUN ’27. The legacy is no longer just ours to uphold; it is yours to shape.</p>
-      <p>May the odds be in your favour,</p>
-      <div class="note-signoff">
-        Rameen Irfan<br>
-        Secretary-General, PMUN'27
+    <div class="contact-card">
+      <div class="c-lbl">ACE Coordinators</div>
+      <div class="c-val">
+        Alina Ejaz &mdash; <a href="tel:+923335993313">+92 333 5993313</a><br>
+        Maria Amir &mdash; <a href="tel:+923305894346">+92 330 5894346</a>
       </div>
     </div>
-  </div>
 
-  <!-- 3. Director General -->
-  <div class="note-frame fade-section">
-    <h3 class="note-subheading">DIRECTOR GENERAL'S NOTE</h3>
-    <div class="star-rule">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
-    </div>
-    <div class="note-body">
-      <p>If you’re reading this, you’re either gauging how chaotic this conference will be, or you’re my mom checking if my name is spelled right. (Hi, Mom. It is.)</p>
-      <p>You might know me from that absolute bomb intro reel, trying to look mildly responsible as Head Boy, or serving as USG for Pandora—an unforgettable masterpiece that set the gold standard for flawless execution (no further questions). Now, I’m your Director General for PMUN '27.</p>
-      <p>In a world where it’s easy to stay in your own bubble, creating a space where people actually connect and build real friendships matters. When you look for the good in others, it’s amazing what you can pull off together. Bring your best energy—we’re making this weekend one to remember.</p>
-      <div class="note-signoff">
-        Yousuf Jawwad<br>
-        Director General, PMUN'27
-      </div>
-    </div>
-  </div>
-
-  <!-- 4. Chief of Staff (Taha Mahmood) -->
-  <div class="note-frame fade-section">
-    <h3 class="note-subheading">CHIEF OF STAFF'S NOTE</h3>
-    <div class="star-rule">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
-    </div>
-    <div class="note-body">
-      <p>There's a rumour about me. It's mostly true. Wherever things go slightly off script, a missing certificate, a chair that's 20 minutes late, a committee room that's somehow louder than it should be, I've usually been nearby. I'm not always the cause. I'm always convicted.</p>
-      <p>So naturally, PMUN made me Chief of Staff.</p>
-      <p>Which means I'm now the person who has to stop it. Run the schedule. Keep the secretariat on time. Be responsible, be composed, be seen being composed.</p>
-      <p>I'm told this is called growth.</p>
-      <p>Planning happens to be my speciality. Give me an afternoon and you'll get a tracker, a timeline, a colour coded schedule and a backup schedule for the schedule. Following them is a separate skill, and I'm still working on that one. I do my best work at 2 a.m. the night before a deadline, mostly because that's when I start.</p>
-      <p>But if you need something, anything, at any hour, I'm there. No question is too small, no panic too dramatic. If you can't find me, check the nearest chai stall.</p>
-      <p>Honestly, I'm not too stressed about any of it. Things will go wrong, they always do, and somehow it always works out.</p>
-      <div class="note-signoff">
-        Taha Mahmood<br>
-        Chief of Staff, PMUN'27
-      </div>
-    </div>
-  </div>
-
-  <!-- 5. Chief of Staff (Roohi Fuwad) -->
-  <div class="note-frame fade-section">
-    <h3 class="note-subheading">CHIEF OF STAFF'S NOTE</h3>
-    <div class="star-rule">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
-    </div>
-    <div class="note-body">
-      <p>It is with absolute honor that I welcome you to the Legacy Edition of Potohar Model United Nations as your Chief of Staff. Yes, you’re probably hearing my name for the first time, and I’m way past explaining it, but I promise you'll remember it. Being known as the ultimate mix of nice and scary with a reputation for always getting things done landed me right here. As President of Event Management as well, I thrive in the chaos of execution: the tight timelines, the last-minute saves, and turning ambitious ideas into reality. It’s exhausting, and honestly? I wouldn’t trade it for anything.</p>
-      <p>Getting PMUN’27 off the ground took everything from random late-night calls and being awoken by the EC to staying late in college, negotiating with the admin, keeping the host team on their toes, and surviving more plot twists than anyone signed up for. Every last-minute fix comes down to one thing: making sure you walk into the best conference in the twin cities, running effortlessly from start to finish.</p>
-      <p>Whether this is your first MUN or your tenth, consider me completely in your corner. If you’re confused, stressed, lost on campus, or need anything sorted during or after the conference, come find me, I’m always available and genuinely happy to help.</p>
-      <p>Show up prepared, bring your best arguments, and make every session count. I’ll be around making sure everything runs like clockwork. Here’s to a conference that’s sharp, unforgettable, and completely iconic.</p>
-      <p>Good luck!</p>
-      <div class="note-signoff">
-        Roohi Fuwad<br>
-        Chief of Staff, PMUN'27
-      </div>
-    </div>
-  </div>
-
-  <!-- 6. Under Secretary General (Mahad Bilal) -->
-  <div class="note-frame fade-section">
-    <h3 class="note-subheading">UNDER SECRETARY-GENERAL'S NOTE</h3>
-    <div class="star-rule">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
-    </div>
-    <div class="note-body">
-      <p>If you’ve ever seen a debater lose an argument and still walk out convinced they won ( lost the award btw ) , you’ll probably understand why I love the world of debates.</p>
-      <p>Debating has taught me that confidence, curiosity, and the ability to think on your feet can take you a long way , even when your entire argument is hanging by a thread.</p>
-      <p>But beyond the speeches, awards, and diplomatic chaos, MUN has always been about something much bigger: the people, the perspectives, and the memories we take home.</p>
-      <p>To our delegates, don’t just come to win a committee. Come to make your voice heard and meet people who might just become your favourite memories of this conference. Bring your arguments, ambition, and a little humour. Leave the hesitation at the door ( LITERALLY ).</p>
-      <p>Let’s make this edition of Potohar Model United Nations something worth arguing about long after it ends.</p>
-      <div class="note-signoff">
-        Mahad Bilal<br>
-        Under Secretary-General, PMUN'27
-      </div>
-    </div>
-  </div>
-
-  <!-- 7. Under Secretary General (Zara Reza) -->
-  <div class="note-frame fade-section">
-    <h3 class="note-subheading">UNDER SECRETARY-GENERAL'S NOTE</h3>
-    <div class="star-rule">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
-    </div>
-    <div class="note-body">
-      <p>Between dodging Academic deadlines, spending the last six years treating Debates like an actual sport, and surviving the logistics of running entire events from scratch, resting clearly isn't in my vocabulary. So naturally, stepping in as your Under Secretary General for PMUN’27 felt like the next logical side quest.</p>
-      <p>If you need to find me, best of luck!! Because miss cant-sit-still quite literally has never stayed in the same spot for more than a minute. In all seriousness though, please don't hesitate to reach out to me for any queries or concerns (whenever you do find me).</p>
-      <p>Putting this conference together took 7 mental break downs, approximately 23 panic attacks and a medically concerning amount of caffeine all so you get a weekend that feels electric. Hope you all make the quality of debate this year worth it! Best of luck kids.</p>
-      <div class="note-signoff">
-        Zara Reza<br>
-        Under Secretary-General, PMUN'27
-      </div>
-    </div>
-  </div>
-
-  <!-- 8. Assistant Director General (Abdul Wasay) -->
-  <div class="note-frame fade-section">
-    <h3 class="note-subheading">ASSISTANT DIRECTOR GENERAL'S NOTE</h3>
-    <div class="star-rule">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
-    </div>
-    <div class="note-body">
-      <p>Good Morning, Good evening and especially a good night to all the delegates reading this, this is one half of your Assistant Director Generals, Abdul Wasay here.</p>
-      <p>You may recognise me from last year’s PMUN, rushing in between committee rooms, serving trays of tea and breakfast for the chairs. But be rest assured, the journey from Chai Wala to ADG has not been an easy one, and truly broke me down; only to be rebuilt in a more humble mold. The heritage of PMUN is not unbeknownst to me, as I have closely observed the evolution of the MUN circuit and seen how PMUN has grown alongside it, becoming one of the flagship MUNs of the twin cities, and make no mistake, I have worked relentlessly to ensure that PMUN becomes THE model UN to attend in the circuit.</p>
-      <p>The burden we carry on our shoulders, and the Legacy we must reinforce is often times daunting, but being reminded of the legacy of those who came before me is comforting when the pressure gets too much.<br>
-      I hope to see all of you, placards in hand, ready to leave it all on the debate room floor. And please, never feel too intimidated to reach out to me regarding any questions, queries or complaints (I will be taking them personally).</p>
-      <p>Finally, remember to have a good time, and best of luck!</p>
-      <div class="note-signoff">
-        Abdul Wasay<br>
-        Assistant Director General, PMUN'27
-      </div>
-    </div>
-  </div>
-
-  <!-- 9. Assistant Director General (Syed Saad Ali) -->
-  <div class="note-frame fade-section">
-    <h3 class="note-subheading">ASSISTANT DIRECTOR GENERAL'S NOTE</h3>
-    <div class="star-rule">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
-    </div>
-    <div class="note-body">
-      <p>After countless sleepless nights, back to back meetings and peak physical and mental exhaustion, i couldnt be happier to finally present to you our PMUN Edition VI.</p>
-      <p>For us, PMUN is not just debate. It is an opportunity to observe talent, polish your speaking skills and in some cases, explore a side of yourself you have never met before and this year, we have aimed to give you exactly that.</p>
-      <p>If you ever have any "point of parliamentary inquery" you can find me in the nearest ongoing arguement over geopolitics. With my favourite moto of 'debate over everything else' u can count on me to ensure no points of order are raised in any of our committees.</p>
-      <p>This event has truly been memorable to host, and i couldnt be more honoured to be welcoming you all. Best of luck delegates!</p>
-      <div class="note-signoff">
-        Syed Saad Ali<br>
-        Assistant Director General, PMUN'27
-      </div>
+    <div class="contact-card">
+      <div class="c-lbl">Campus Address</div>
+      <div class="c-val">Khasra # 2846, Model Town Humak, Swan Camp, Main GT Road (N-5), Islamabad</div>
     </div>
   </div>
 </section>
@@ -818,6 +1159,54 @@
 <footer>Potohar Model United Nations VI &bull; January 15–17, 2027 &bull; BCP Potohar Campus, Islamabad</footer>
 
 <script>
+  // Live countdown to January 15, 2027 09:00 PKT (UTC+5)
+  const targetTime = new Date('2027-01-15T09:00:00+05:00').getTime();
+  const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
+
+  function updateCountdown() {
+    const diff = targetTime - Date.now();
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    const secs = Math.floor((diff % 60000) / 1000);
+
+    document.getElementById('cd-days').textContent = pad(days);
+    document.getElementById('cd-hours').textContent = pad(hours);
+    document.getElementById('cd-mins').textContent = pad(mins);
+    document.getElementById('cd-secs').textContent = pad(secs);
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Committee Agenda Drawer switcher
+  const tiles = document.querySelectorAll('.comm-tile');
+  const drawerTitle = document.getElementById('drawer-title');
+  const drawerAgenda = document.getElementById('drawer-agenda');
+  const drawerBadge = document.getElementById('drawer-badge');
+
+  tiles.forEach((tile) => {
+    const selectTile = () => {
+      tiles.forEach((t) => t.classList.remove('active'));
+      tile.classList.add('active');
+      drawerTitle.textContent = tile.dataset.name;
+      drawerAgenda.innerHTML = '<strong>Agenda:</strong> ' + tile.dataset.agenda;
+      if (tile.dataset.badge) {
+        drawerBadge.textContent = tile.dataset.badge;
+        drawerBadge.style.display = 'inline-block';
+      } else {
+        drawerBadge.style.display = 'none';
+      }
+    };
+    tile.addEventListener('click', selectTile);
+    tile.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectTile();
+      }
+    });
+  });
+
+  // Scroll fade-in with mobile safety timer
   const fadeTargets = document.querySelectorAll('.fade-section');
   const fadeObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -829,30 +1218,9 @@
   }, { threshold: 0.02, rootMargin: '0px 0px -20px 0px' });
 
   fadeTargets.forEach((el) => fadeObserver.observe(el));
-
   setTimeout(() => {
     fadeTargets.forEach((el) => el.classList.add('is-visible'));
   }, 1800);
-
-  // Expandable committee agenda cards on click or keyboard activation
-  document.querySelectorAll('.committee-item').forEach((item) => {
-    const toggleAgenda = () => {
-      const isOpen = item.classList.toggle('is-open');
-      item.setAttribute('aria-expanded', String(isOpen));
-      const hint = item.querySelector('.committee-hint');
-      if (hint) {
-        hint.textContent = isOpen ? 'Click to Close' : 'Click for Agenda';
-      }
-    };
-
-    item.addEventListener('click', toggleAgenda);
-    item.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        toggleAgenda();
-      }
-    });
-  });
 </script>
 
 </body>
